@@ -3,124 +3,682 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Justin Marc | Portfolio</title>
-    <meta name="description" content="Justin Marc &mdash; Web Developer &amp; UX Enthusiast. Front-end web and Android app portfolio.">
+    <title>Justin Marc | AI-Powered Video Editor</title>
+    <meta name="description" content="Justin Marc — Freelance AI-powered video editor crafting realistic AI UGC ads, VSLs, talking heads, and Pixar-style 3D animations.">
+    <meta name="theme-color" content="#07080c">
 
-    <!-- mga external na fonts, icons, at jQuery library na ginagamit ko dito, taken from CDN para di ko na kailangan i-download manually -->
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://justnoob-dev.github.io/">
+    <meta property="og:title" content="Justin Marc | AI-Powered Video Editor">
+    <meta property="og:description" content="Realistic AI UGC Ads, VSLs, Talking Heads &amp; Pixar-style 3D animation powered by CapCut, HeyGen, Kling AI, ElevenLabs &amp; Kie.ai.">
+    <meta property="og:image" content="https://justnoob-dev.github.io/assets/justin-marc.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Justin Marc | AI-Powered Video Editor">
+    <meta name="twitter:description" content="Realistic AI UGC Ads, VSLs, Talking Heads &amp; Pixar-style 3D animation.">
+    <meta name="twitter:image" content="https://justnoob-dev.github.io/assets/justin-marc.jpg">
 
-    <!-- yung sarili kong stylesheet, nasa css folder -->
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080c'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%238b5cf6' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='%23f4f5f7'%3EJM%3C/text%3E%3Ccircle cx='50' cy='16' r='4.5' fill='%23a855f7'/%3E%3C/svg%3E">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body>
-    <div>
-        <!-- HOME section - una itong makikita pag pasok sa site -->
-        <section class="et-hero-tabs" id="tab-home">
-            <h1 class="reveal active">Justin Marc</h1>
-            <h3 class="reveal active" style="transition-delay: 0.2s;">Tech Enthusiast &amp; Vibe Coder </h3>
-            <!-- navigation bar na naka-sticky sa baba, may scroll spy logic sa script.js -->
-            <div class="et-hero-tabs-container">
-                <button id="hamburgerBtn" class="hamburger-btn" aria-label="Menu">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-                <div class="nav-links">
-                    <a class="et-hero-tab" href="#tab-home">Home</a>
-                    <a class="et-hero-tab" href="#tab-about">About</a>
-                    <a class="et-hero-tab" href="#tab-experience">Experience</a>
-                    <a class="et-hero-tab" href="#tab-projects">Projects</a>
-                    <a class="et-hero-tab" href="#tab-contact">Contact</a>
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Ambient Studio Backdrop -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-orb ambient-orb--violet"></div>
+        <div class="ambient-orb ambient-orb--cyan"></div>
+        <div class="ambient-grid"></div>
+    </div>
+
+    <!-- =================================================================
+         HEADER / NAVIGATION
+         ================================================================= -->
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-inner">
+            <a href="#home" class="brand" aria-label="Justin Marc Home">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span class="brand-name">Justin Marc</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
+                <a class="nav-link active" href="#home">Home</a>
+                <a class="nav-link" href="#work">Portfolio</a>
+                <a class="nav-link" href="#services">Services</a>
+                <a class="nav-link" href="#tools">Tools</a>
+                <a class="nav-link" href="#about">About</a>
+                <a class="nav-link" href="#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#contact" class="btn btn--primary btn--sm nav-cta">
+                    <span>Hire Me</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+                <button
+                    type="button"
+                    id="menuToggle"
+                    class="menu-toggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="navMenu"
+                >
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- =============================================================
+             HERO SECTION (WITH ANIMATED NLE TIMELINE)
+             ============================================================= -->
+        <section class="hero section" id="home">
+            <div class="container hero-inner">
+                <h1 class="hero-title reveal">
+                    AI-Powered Video Editing That <span class="text-gradient">Stops the Scroll.</span>
+                </h1>
+
+                <p class="hero-subtitle reveal" style="--reveal-delay: 150ms;">
+                    Hey, I'm <strong>Justin Marc</strong> &mdash; a dad, tech enthusiast, and vibe coder
+                    turning modern AI tools into <strong>realistic AI UGC ads</strong>,
+                    high-converting <strong>VSLs</strong>, crisp <strong>talking heads</strong>,
+                    and <strong>Pixar-style 3D animations</strong> with real human craft behind every cut.
+                </p>
+
+                <div class="hero-actions reveal" style="--reveal-delay: 220ms;">
+                    <a href="#work" class="btn btn--primary btn--lg">
+                        <i class="fa-solid fa-play" aria-hidden="true"></i>
+                        <span>Watch My Edits</span>
+                    </a>
+                    <a href="#contact" class="btn btn--ghost btn--lg">
+                        <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                        <span>Let's Work Together</span>
+                    </a>
                 </div>
 
-                <!-- yung underline slider na gumagalaw pag nag-scroll, JS ang naghahandle nito -->
-                <span class="et-hero-tab-slider"></span>
+                <!-- Interactive Minecraft Avatar NLE Timeline -->
+                <div class="hero-timeline hero-timeline--mc reveal" id="heroTimeline" style="--reveal-delay: 280ms;" title="Move cursor to walk · Click or tap to jump!">
+                    <!-- Subtle Pixel Moss Corner Accents -->
+                    <svg class="mc-vine mc-vine--tl" viewBox="0 0 40 28" shape-rendering="crispEdges" aria-hidden="true">
+                        <rect x="0" y="0" width="32" height="4" fill="#4ade80"/>
+                        <rect x="0" y="4" width="24" height="4" fill="#22c55e"/>
+                        <rect x="28" y="4" width="8" height="4" fill="#4ade80"/>
+                        <rect x="0" y="8" width="8" height="4" fill="#16a34a"/>
+                        <rect x="16" y="8" width="4" height="8" fill="#22c55e"/>
+                        <rect x="0" y="12" width="4" height="12" fill="#15803d"/>
+                        <rect x="4" y="12" width="4" height="4" fill="#22c55e"/>
+                    </svg>
+                    <svg class="mc-vine mc-vine--tr" viewBox="0 0 40 28" shape-rendering="crispEdges" aria-hidden="true">
+                        <rect x="8" y="0" width="32" height="4" fill="#4ade80"/>
+                        <rect x="16" y="4" width="24" height="4" fill="#22c55e"/>
+                        <rect x="4" y="4" width="8" height="4" fill="#4ade80"/>
+                        <rect x="32" y="8" width="8" height="4" fill="#16a34a"/>
+                        <rect x="20" y="8" width="4" height="8" fill="#22c55e"/>
+                        <rect x="36" y="12" width="4" height="12" fill="#15803d"/>
+                        <rect x="32" y="12" width="4" height="4" fill="#22c55e"/>
+                    </svg>
 
-                <button id="darkModeToggle" class="theme-toggle" aria-label="Toggle Dark Mode">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
+                    <div class="timeline-ruler">
+                        <span>00:00</span>
+                        <span>00:15</span>
+                        <span class="timeline-live-tc" id="timelineLiveTc">00:00</span>
+                        <span>00:45</span>
+                        <span>01:00</span>
+                    </div>
+
+                    <!-- Walking Stage & Floating XP Layer -->
+                    <div class="mc-walk-stage" id="mcWalkStage">
+                        <div class="mc-fx-layer" id="mcFxLayer" aria-hidden="true"></div>
+
+                        <div class="mc-walker" id="mcWalker" aria-hidden="true">
+                            <div class="mc-walker-jump" id="mcWalkerJump">
+                                <svg class="mc-sprite" viewBox="0 0 24 38" shape-rendering="crispEdges">
+                                    <!-- Back Arm -->
+                                    <g class="mc-part mc-arm-back">
+                                        <rect x="9" y="13" width="5" height="5" fill="#0891b2"/>
+                                        <rect x="9" y="18" width="5" height="6" fill="#d49e76"/>
+                                    </g>
+                                    <!-- Back Leg -->
+                                    <g class="mc-part mc-leg-back">
+                                        <rect x="9" y="24" width="5" height="10" fill="#1e3a8a"/>
+                                        <rect x="9" y="34" width="5" height="3" fill="#334155"/>
+                                    </g>
+                                    <!-- Torso -->
+                                    <g class="mc-body">
+                                        <rect x="8" y="13" width="8" height="11" fill="#06b6d4"/>
+                                        <rect x="9" y="13" width="6" height="2" fill="#22d3ee"/>
+                                        <rect x="8" y="22" width="8" height="2" fill="#0e7490"/>
+                                    </g>
+                                    <!-- Front Leg -->
+                                    <g class="mc-part mc-leg-front">
+                                        <rect x="10" y="24" width="5" height="10" fill="#2563eb"/>
+                                        <rect x="10" y="34" width="5" height="3" fill="#475569"/>
+                                    </g>
+                                    <!-- Head (personalized dark hair + subtle pixel glasses) -->
+                                    <g class="mc-head">
+                                        <rect x="7" y="2" width="10" height="10" fill="#e5b38c"/>
+                                        <!-- Hair -->
+                                        <rect x="7" y="1" width="10" height="4" fill="#18181b"/>
+                                        <rect x="7" y="4" width="3" height="4" fill="#18181b"/>
+                                        <rect x="15" y="4" width="2" height="2" fill="#18181b"/>
+                                        <!-- Pixel Glasses & Eyes -->
+                                        <rect x="10" y="6" width="7" height="3" fill="#27272a"/>
+                                        <rect x="11" y="7" width="2" height="1" fill="#e0f2fe"/>
+                                        <rect x="14" y="7" width="2" height="1" fill="#e0f2fe"/>
+                                        <!-- Light beard / smile -->
+                                        <rect x="12" y="10" width="4" height="1" fill="#78350f"/>
+                                        <rect x="11" y="11" width="5" height="1" fill="#27272a"/>
+                                    </g>
+                                    <!-- Front Arm -->
+                                    <g class="mc-part mc-arm-front">
+                                        <rect x="10" y="13" width="5" height="5" fill="#22d3ee"/>
+                                        <rect x="10" y="18" width="5" height="6" fill="#e5b38c"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <span class="mc-shadow"></span>
+                        </div>
+                    </div>
+
+                    <div class="timeline-tracks" id="timelineTracks">
+                        <div class="track-clip track-clip--obsidian" data-xp="+100 XP" style="width: 28%;">
+                            <span>HOOK &middot; AI UGC</span>
+                        </div>
+                        <div class="track-clip track-clip--diamond" data-xp="+100 XP" style="width: 24%;">
+                            <span>B-ROLL &middot; KLING</span>
+                        </div>
+                        <div class="track-clip track-clip--redstone" data-xp="+150 XP" style="width: 26%;">
+                            <span>VOICE &middot; ELEVENLABS</span>
+                        </div>
+                        <div class="track-clip track-clip--emerald" data-xp="LEVEL UP!" style="width: 22%;">
+                            <span>CTA &middot; CAPCUT</span>
+                        </div>
+                    </div>
+
+                    <!-- Live Minecraft XP Bar -->
+                    <div class="mc-xp-bar" aria-hidden="true">
+                        <div class="mc-xp-fill" id="mcXpFill"></div>
+                    </div>
+                </div>
+
+                <!-- Quick Studio Highlights -->
+                <div class="hero-metrics reveal" style="--reveal-delay: 340ms;">
+                    <div class="metric-item">
+                        <span class="metric-value">4 Core Formats</span>
+                        <span class="metric-label">AI UGC &middot; VSLs &middot; Talking Heads &middot; Pixar 3D</span>
+                    </div>
+                    <div class="metric-divider" aria-hidden="true"></div>
+                    <div class="metric-item">
+                        <span class="metric-value">9:16 &amp; 16:9 Ready</span>
+                        <span class="metric-label">TikTok, Reels, Shorts &amp; YouTube / Landing Pages</span>
+                    </div>
+                    <div class="metric-divider" aria-hidden="true"></div>
+                    <div class="metric-item">
+                        <span class="metric-value">7+ Yrs Chat Support</span>
+                        <span class="metric-label">Fast Replies, Clear Communication &amp; Zero Ghosting</span>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <main class="et-main">
-            <!-- ABOUT section - yung laman nito galing sa content/about.html, dinadala lang dito via JS fetch() -->
-            <section class="et-slide" id="tab-about">
-                <h1 class="reveal">A little bit about me</h1>
-
-                <div id="about-content" class="content-block reveal" style="transition-delay: 0.1s;">
-                    <!-- dito ilalagay ni JS yung laman galing sa content/about.html, kaya blangko muna dito -->
+        <!-- =============================================================
+             VIDEO PORTFOLIO SHOWCASE
+             ============================================================= -->
+        <section class="section" id="work">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Selected Edits</span>
+                    <h2 class="section-title">Video Portfolio</h2>
+                    <p class="section-lead">
+                        Filter by format to explore my AI-powered ad creatives, sales letters, and short-form 3D stories.
+                    </p>
                 </div>
-            </section>
 
-            <!-- EXPERIENCE section - kagaya din ng About, galing sa hiwalay na file (content/experience.html) -->
-            <section class="et-slide" id="tab-experience">
-                <h1 class="reveal">Experience</h1>
-
-                <div id="experience-content" class="content-block reveal" style="transition-delay: 0.1s;">
-                    <!-- laman galing sa content/experience.html -->
+                <div class="filter-bar reveal" role="tablist" aria-label="Filter video edits by category" style="--reveal-delay: 80ms;">
+                    <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+                        All Edits <span class="filter-count" data-count="all">0</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="ai-ugc" role="tab" aria-selected="false">
+                        AI UGC Ads <span class="filter-count" data-count="ai-ugc">0</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="vsl" role="tab" aria-selected="false">
+                        VSLs <span class="filter-count" data-count="vsl">0</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="talking-head" role="tab" aria-selected="false">
+                        Talking Heads <span class="filter-count" data-count="talking-head">0</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="pixar" role="tab" aria-selected="false">
+                        Pixar &amp; Storytelling <span class="filter-count" data-count="pixar">0</span>
+                    </button>
                 </div>
-            </section>
 
-            <!-- PROJECTS section - yung mga ginawa kong project, laman galing sa content/projects.html -->
-            <section class="et-slide" id="tab-projects">
-                <h1 class="reveal">Projects</h1>
-                <h3 class="reveal" style="transition-delay: 0.1s;">A few things I've built while learning and experimenting.</h3>
+                <!-- Dynamic Video Grid (populated from js/portfolio-data.js) -->
+                <div class="video-grid" id="videoGrid" aria-live="polite"></div>
+            </div>
+        </section>
 
-                <div id="projects-content" class="project-grid reveal" style="transition-delay: 0.2s;">
-                    <!-- laman galing sa content/projects.html -->
+        <!-- =============================================================
+             SERVICES SECTION
+             ============================================================= -->
+        <section class="section section--tinted" id="services">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">What I Create</span>
+                    <h2 class="section-title">Services Built for Retention &amp; Conversions</h2>
+                    <p class="section-lead">
+                        Combining modern generative AI pipelines with sharp editing fundamentals so your brand can test and ship winning video creatives faster.
+                    </p>
                 </div>
-            </section>
 
-            <!-- CONTACT section - dito puwede ako i-contact ng mga makakakita ng site ko -->
-            <section class="et-slide" id="tab-contact">
-                <h1 class="reveal">Contact</h1>
-                <h3 class="reveal" style="transition-delay: 0.1s;">Let's connect &mdash; I'm always happy to chat.</h3>
-                <div class="reveal" style="transition-delay: 0.2s; display: flex; flex-wrap: wrap; gap: 1em; justify-content: center; margin-top: 1.5em;">
-                    <a class="contact-link" href="mailto:justinmarc_almario@yahoo.com" style="margin-top: 0;">
-                        <i class="fa-regular fa-envelope"></i>&nbsp; Email Me
-                    </a>
-                    <a class="contact-link" href="https://github.com/JustNoob-Dev" target="_blank" rel="noopener noreferrer" style="margin-top: 0;">
-                        <i class="fa-brands fa-github"></i>&nbsp; GitHub
-                    </a>
-                    <a class="contact-link" href="https://www.linkedin.com/in/jm-almario/" target="_blank" rel="noopener noreferrer" style="margin-top: 0;">
-                        <i class="fa-brands fa-linkedin"></i>&nbsp; LinkedIn
-                    </a>
-                    <!-- resume ko as image (JPEG) na, dati PDF pero pinalitan ko na -->
-                    <a class="contact-link" href="assets/resume.jpg" download style="margin-top: 0;">
-                        <i class="fa-solid fa-file-arrow-down"></i>&nbsp; Resume
-                    </a>
+                <div class="services-grid">
+                    <article class="service-card spotlight-card reveal">
+                        <div class="service-icon service-icon--violet">
+                            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                        </div>
+                        <span class="service-tag">9:16 Direct Response</span>
+                        <h3>Realistic AI UGC Ads</h3>
+                        <p>
+                            Scroll-stopping user-generated style ads using hyper-realistic AI avatars, natural conversational voiceovers, tight hooks, and native TikTok/Reels pacing without studio overhead.
+                        </p>
+                        <ul class="service-bullets">
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Lifelike presenters &amp; lip-sync</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Multi-hook variations for A/B testing</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Native platform pacing &amp; captions</li>
+                        </ul>
+                    </article>
+
+                    <article class="service-card spotlight-card reveal" style="--reveal-delay: 80ms;">
+                        <div class="service-icon service-icon--cyan">
+                            <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                        </div>
+                        <span class="service-tag">16:9 / 9:16 Conversion</span>
+                        <h3>Video Sales Letters (VSLs)</h3>
+                        <p>
+                            Persuasive, high-retention VSLs&mdash;including conversational podcast-style cuts&mdash;blending studio-grade narration, bespoke AI b-roll, kinetic typography, and crisp pacing.
+                        </p>
+                        <ul class="service-bullets">
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Retention-focused visual storytelling</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Custom AI b-roll matched to every beat</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Clean motion callouts &amp; audio mix</li>
+                        </ul>
+                    </article>
+
+                    <article class="service-card spotlight-card reveal" style="--reveal-delay: 160ms;">
+                        <div class="service-icon service-icon--rose">
+                            <i class="fa-solid fa-microphone-lines" aria-hidden="true"></i>
+                        </div>
+                        <span class="service-tag">Creators &amp; Founders</span>
+                        <h3>Talking Head Edits</h3>
+                        <p>
+                            Turn raw talking-head footage or AI avatar recordings into crisp, authority-building content with clean jump cuts, engaging b-roll overlays, dynamic captions, and subtle sound design.
+                        </p>
+                        <ul class="service-bullets">
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Zero dead air &amp; rhythmic pacing</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Brand-matched animated subtitles</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Ready for Shorts, Reels &amp; YouTube</li>
+                        </ul>
+                    </article>
+
+                    <article class="service-card spotlight-card reveal" style="--reveal-delay: 240ms;">
+                        <div class="service-icon service-icon--emerald">
+                            <i class="fa-solid fa-film" aria-hidden="true"></i>
+                        </div>
+                        <span class="service-tag">3D AI Storytelling</span>
+                        <h3>Pixar-Style Animation</h3>
+                        <p>
+                            Eye-catching 3D animated characters, story hooks, and brand explainers crafted with consistent character design, expressive motion, cinematic lighting, and rich voiceovers.
+                        </p>
+                        <ul class="service-bullets">
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Consistent 3D character styling</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Expressive voice acting &amp; SFX</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Memorable visual hooks that stand out</li>
+                        </ul>
+                    </article>
                 </div>
-            </section>
-        </main>
-    </div>
+            </div>
+        </section>
 
-    <footer>
-        <div class="copyright">
-            <p><i class="fa-regular fa-copyright"></i> Justin Marc 2026</p>
+        <!-- =============================================================
+             AI TOOL STACK & WORKFLOW
+             ============================================================= -->
+        <section class="section" id="tools">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Production Pipeline</span>
+                    <h2 class="section-title">My AI &amp; Editing Stack</h2>
+                    <p class="section-lead">
+                        Every edit combines industry-leading AI generation tools with hands-on timeline craft for results that look polished, human, and intentional.
+                    </p>
+                </div>
+
+                <div class="tools-grid">
+                    <div class="tool-card spotlight-card reveal">
+                        <div class="tool-badge">EDITING</div>
+                        <h3>CapCut</h3>
+                        <p>Timeline assembly, rhythm pacing, dynamic captions, transitions, visual polish, and sound design.</p>
+                    </div>
+
+                    <div class="tool-card spotlight-card reveal" style="--reveal-delay: 60ms;">
+                        <div class="tool-badge">AI AVATARS</div>
+                        <h3>HeyGen</h3>
+                        <p>Hyper-realistic AI UGC presenters, talking heads, and natural lip-synced spokesperson footage.</p>
+                    </div>
+
+                    <div class="tool-card spotlight-card reveal" style="--reveal-delay: 120ms;">
+                        <div class="tool-badge">AI VIDEO</div>
+                        <h3>Kling AI</h3>
+                        <p>Cinematic video generation, fluid camera motion, expressive character movement, and Pixar-style 3D shots.</p>
+                    </div>
+
+                    <div class="tool-card spotlight-card reveal" style="--reveal-delay: 180ms;">
+                        <div class="tool-badge">VOICE &amp; AUDIO</div>
+                        <h3>ElevenLabs</h3>
+                        <p>Natural, emotive AI voiceovers, custom vocal pacing, and crisp audio enhancement for ads and VSLs.</p>
+                    </div>
+
+                    <div class="tool-card spotlight-card reveal" style="--reveal-delay: 240ms;">
+                        <div class="tool-badge">AI PIPELINE</div>
+                        <h3>Kie.ai</h3>
+                        <p>Multi-model generative workflow for consistent visuals, reference imagery, and rapid creative iteration.</p>
+                    </div>
+                </div>
+
+                <div class="process-wrap reveal" style="--reveal-delay: 120ms;">
+                    <div class="process-header">
+                        <span class="section-eyebrow">How We Work Together</span>
+                        <h3>Simple, Fast 3-Step Turnaround</h3>
+                    </div>
+
+                    <div class="process-grid">
+                        <div class="process-step">
+                            <span class="step-num">01</span>
+                            <h4>Brief &amp; Hook Strategy</h4>
+                            <p>Share your script, product, or reference vibe. We align on angle, target platform (9:16 or 16:9), and key message.</p>
+                        </div>
+                        <div class="process-step">
+                            <span class="step-num">02</span>
+                            <h4>AI Generation &amp; Assembly</h4>
+                            <p>I produce consistent avatars, voiceovers, custom b-roll or 3D animation, then cut everything for maximum retention.</p>
+                        </div>
+                        <div class="process-step">
+                            <span class="step-num">03</span>
+                            <h4>Polish &amp; Delivery</h4>
+                            <p>Captions, SFX, color/audio balance, and fast revisions&mdash;delivered ready to upload and launch.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================
+             ABOUT SECTION — SEAMLESS DARK-EMBEDDED PORTRAIT
+             ============================================================= -->
+        <section class="section section--about" id="about">
+            <canvas class="portrait-lightning" id="portraitLightning" aria-hidden="true"></canvas>
+            <div class="container about-container">
+                <div class="about-header reveal">
+                    <span class="about-eyebrow">About me</span>
+                    <h2 class="about-page-name">Justin Marc</h2>
+                </div>
+
+                <div class="about-split">
+                    <div class="about-photo-col reveal">
+                        <div class="about-portrait-stage" id="portraitStage">
+                            <div class="portrait-aura" aria-hidden="true"></div>
+                            <div class="portrait-ring" aria-hidden="true"></div>
+                            <img
+                                class="about-cutout-img"
+                                src="assets/justin-marc-cutout.png"
+                                alt="Justin Marc"
+                                width="1024"
+                                height="1024"
+                                loading="lazy"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="about-bio-col reveal" style="--reveal-delay: 100ms;">
+                        <div class="about-mode-bar">
+                            <button
+                                type="button"
+                                class="rpg-toggle-btn"
+                                id="rpgStatsToggle"
+                                aria-expanded="false"
+                                aria-controls="rpgStatsCard"
+                            >
+                                <svg class="rpg-swords-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/>
+                                    <line x1="13" y1="19" x2="19" y2="13"/>
+                                    <line x1="16" y1="16" x2="20" y2="20"/>
+                                    <line x1="19" y1="21" x2="21" y2="19"/>
+                                    <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/>
+                                    <line x1="5" y1="14" x2="9" y2="18"/>
+                                    <line x1="7" y1="17" x2="4" y2="20"/>
+                                    <line x1="3" y1="19" x2="5" y2="21"/>
+                                </svg>
+                                <span id="rpgStatsToggleLabel">View stats</span>
+                            </button>
+                        </div>
+
+                        <!-- Bio Text Panel (default visible) -->
+                        <div class="about-bio-panel" id="aboutBioPanel">
+                            <p class="about-lead">
+                                I'm a proud <strong>dad</strong>, lifelong <strong>tech enthusiast</strong>, and <strong>vibe coder</strong> based in Cavite, Philippines &mdash; turning modern AI tools into scroll-stopping video ads and stories.
+                            </p>
+                            <p>
+                                I hold a degree in Information Technology and spent over <strong>7 years in the call center and BPO industry</strong> working in chat support&mdash;resolving 40+ technical inquiries a day while building strong habits in clear communication, speed, and reliability.
+                            </p>
+                            <p>
+                                Curiosity for how technology works under the hood naturally pulled me into generative AI and creative workflows. Today, I channel that background into working as a freelance <strong>AI-powered video and ads editor</strong>&mdash;creating realistic AI UGC ads, VSLs, talking heads, and Pixar-style animations that feel intentional, human, and made to perform.
+                            </p>
+                            <p>
+                                When I'm away from the editing timeline, my favorite thing to do is play with my daughter. Whenever I get a quiet moment to myself, you'll usually find me reading manga or manhwa.
+                            </p>
+                        </div>
+
+                        <!-- Interactive RPG Character Stats Card (toggles in cleanly) -->
+                        <div class="rpg-stats-card" id="rpgStatsCard" hidden>
+                            <div class="rpg-card-top">
+                                <div class="rpg-meta-group">
+                                    <span class="rpg-label">CLASS</span>
+                                    <strong class="rpg-value">Vibe Coder</strong>
+                                </div>
+                                <div class="rpg-meta-group rpg-meta-group--right">
+                                    <span class="rpg-label">LEVEL</span>
+                                    <strong class="rpg-value">Dad (Max)</strong>
+                                </div>
+                            </div>
+
+                            <div class="rpg-divider" aria-hidden="true"></div>
+
+                            <div class="rpg-skills">
+                                <span class="rpg-label rpg-skills-heading">SKILLS</span>
+
+                                <div class="rpg-skill-row">
+                                    <div class="rpg-skill-head">
+                                        <span>Prompting</span>
+                                        <span class="rpg-skill-num" data-target="95">95</span>
+                                    </div>
+                                    <div class="rpg-bar-track">
+                                        <div class="rpg-bar-fill" style="--skill-pct: 95%;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="rpg-skill-row">
+                                    <div class="rpg-skill-head">
+                                        <span>CapCut</span>
+                                        <span class="rpg-skill-num" data-target="90">90</span>
+                                    </div>
+                                    <div class="rpg-bar-track">
+                                        <div class="rpg-bar-fill" style="--skill-pct: 90%;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="rpg-skill-row">
+                                    <div class="rpg-skill-head">
+                                        <span>Storytelling</span>
+                                        <span class="rpg-skill-num" data-target="99">99</span>
+                                    </div>
+                                    <div class="rpg-bar-track">
+                                        <div class="rpg-bar-fill" style="--skill-pct: 99%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="rpg-weakness">
+                                <svg class="rpg-heart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                                    <path d="m12 13-1-1 2-2-3-3"/>
+                                </svg>
+                                <div class="rpg-weakness-text">
+                                    <span class="rpg-weakness-label">WEAKNESS</span>
+                                    <strong>My wife and daughter</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clean Background Row (no Preview Resume button or icons) -->
+                <div class="background-block reveal" style="--reveal-delay: 120ms;">
+                    <span class="section-eyebrow">Background &amp; Track Record</span>
+                    <div class="background-grid">
+                        <div class="background-item spotlight-card">
+                            <span class="bg-date">Present</span>
+                            <h4>Freelance AI Video &amp; Ads Editor</h4>
+                            <p>Crafting realistic AI UGC ads, VSLs, talking heads, and Pixar-style 3D animations for brands and creators.</p>
+                        </div>
+
+                        <div class="background-item spotlight-card">
+                            <span class="bg-date">Jan 2019 &ndash; Jul 2026</span>
+                            <h4>Customer Service Associate I &mdash; Conduent Inc.</h4>
+                            <p>7+ years of BPO chat support and L2 technical troubleshooting for consumer devices, plus mentoring new hires.</p>
+                        </div>
+
+                        <div class="background-item spotlight-card">
+                            <span class="bg-date">2013 &ndash; 2018</span>
+                            <h4>BS in Information Technology</h4>
+                            <p>Cavite State University &ndash; Imus. Comfortable across Linux, macOS, vibe coding, and modern AI pipelines.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================
+             CONTACT / CTA SECTION
+             ============================================================= -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="contact-card spotlight-card reveal">
+                    <span class="section-eyebrow">Let's Create Something Great</span>
+                    <h2 class="contact-title">Need Scroll-Stopping AI Videos for Your Brand?</h2>
+                    <p class="contact-lead">
+                        Whether you need realistic AI UGC ads, a high-converting VSL, sharp talking head edits, or a Pixar-style animated story&mdash;send a message and let's talk about your project.
+                    </p>
+
+                    <div class="contact-actions">
+                        <a class="btn btn--primary btn--lg" href="mailto:justinmarc_almario@yahoo.com?subject=AI%20Video%20Editing%20Project%20Inquiry">
+                            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                            <span>Email Me Directly</span>
+                        </a>
+
+                        <button type="button" class="btn btn--ghost btn--lg" id="copyEmailBtn" data-email="justinmarc_almario@yahoo.com">
+                            <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                            <span>Copy Email</span>
+                        </button>
+                    </div>
+
+                    <div class="contact-socials">
+                        <a class="social-pill" href="https://www.linkedin.com/in/jm-almario/" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a class="social-pill" href="https://github.com/JustNoob-Dev" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a class="social-pill" href="assets/resume.jpeg" download="Justin-Marc-Almario-Resume.jpeg">
+                            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+                            <span>Download Resume</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================================================================
+         FOOTER
+         ================================================================= -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-copy">
+                &copy; <span id="currentYear">2026</span> Justin Marc &middot; AI-Powered Video Editor
+            </p>
+            <a href="#home" class="back-to-top" aria-label="Back to top">
+                <span>Back to top</span>
+                <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+            </a>
         </div>
     </footer>
 
-    <!-- script ko, dapat andito sa dulo para naka-load na muna yung buong page bago tumakbo yung JS -->
-    <script src="js/script.js"></script>
-    
-/* =========================================
-  __        ___           _   _                  ___
-\\ \\      / / |__   __ _| |_( )___   _   _ _ __|__ \\
- \\ \\ /\\ / /| '_ \\ / _\` | __|// __| | | | | '_ \\ / /
-  \\ V  V / | | | | (_| | |_  \\__ \\ | |_| | |_) |_|
-   \\_/\\_/  |_| |_|\\__,_|\\__| |___/  \\__,_| .__/(_)
-                                         |_|
+    <!-- =================================================================
+         VIDEO LIGHTBOX MODAL
+         ================================================================= -->
+    <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" hidden>
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-dialog" id="videoModalDialog">
+            <div class="modal-header">
+                <div class="modal-heading">
+                    <span class="modal-category" id="videoModalCategory">Category</span>
+                    <h3 id="videoModalTitle">Video Title</h3>
+                </div>
+                <button type="button" class="modal-close" data-close-modal aria-label="Close video player">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-player-wrap" id="videoModalPlayer"></div>
+            <div class="modal-footer">
+                <p id="videoModalDesc"></p>
+                <div class="modal-tools" id="videoModalTools"></div>
+            </div>
+        </div>
+    </div>
 
-        Checking my code? Don't be shy, I don't bite and I'd love to chat,
-        whether it's about code, design, manga, mobile games,
-        manhwa, or anything in between.
+    <!-- Scroll-Guided Buddy (glides cleanly to a tailored spot & pose per section) -->
+    <aside class="scroll-buddy" id="scrollBuddy" data-pose="hang" data-bubble-pos="bottom" aria-label="Justin Marc scroll buddy">
+        <div class="buddy-bubble" id="buddyBubble">Hey, welcome!</div>
+        <div class="buddy-stage">
+            <img class="buddy-pose" data-pose-img="hang" src="assets/buddy-hang.png" alt="Justin Marc hanging from a vine" width="262" height="400">
+            <img class="buddy-pose" data-pose-img="smile" src="assets/buddy-smile.png" alt="Justin Marc smiling" width="169" height="400">
+            <img class="buddy-pose" data-pose-img="camera" src="assets/buddy-camera.png" alt="Justin Marc holding a video camera" width="212" height="400">
+            <img class="buddy-pose" data-pose-img="laptop" src="assets/buddy-laptop.png" alt="Justin Marc holding a laptop" width="220" height="400">
+            <img class="buddy-pose" data-pose-img="wave" src="assets/buddy-wave.png" alt="Justin Marc waving hello" width="216" height="400">
+        </div>
+        <button type="button" class="buddy-hide-btn" id="buddyHideBtn" aria-label="Hide scroll buddy" title="Hide buddy">&times;</button>
+    </aside>
 
-        - JWebcell (Justin Marc)
-`
-   ========================================= */
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-
+    <!-- Scripts -->
+    <script src="js/portfolio-data.js" defer></script>
+    <script src="js/script.js" defer></script>
 </body>
 </html>
