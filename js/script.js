@@ -229,21 +229,6 @@ console.log(
     }
 
     /* ======================================================================
-       SUBTLE CURSOR SPOTLIGHT ON CARDS (fine pointers only)
-       ====================================================================== */
-    function initCardSpotlights() {
-        if (!window.matchMedia('(pointer: fine)').matches) return;
-
-        document.addEventListener('pointermove', (e) => {
-            const card = e.target.closest('.spotlight-card');
-            if (!card) return;
-            const rect = card.getBoundingClientRect();
-            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-        });
-    }
-
-    /* ======================================================================
        VIDEO PORTFOLIO GRID & FILTERS
        ====================================================================== */
     function initPortfolio() {
@@ -308,14 +293,14 @@ console.log(
 
                     return `
                         <article
-                            class="video-card spotlight-card reveal"
+                            class="video-card reveal"
                             style="--reveal-delay: ${Math.min(index * 60, 240)}ms;"
                             data-video-id="${escapeHtml(video.id)}"
                             tabindex="0"
                             role="button"
                             aria-label="Play ${escapeHtml(video.title)}"
                         >
-                            <div class="video-stage video-stage--${escapeHtml(video.category)}">
+                            <div class="video-stage">
                                 ${createThumbnailMarkup(video, parsed)}
                                 <div class="video-stage-overlay" aria-hidden="true"></div>
                                 <div class="video-badges-top">
@@ -646,35 +631,46 @@ console.log(
     }
 
     /* ======================================================================
-       COPY EMAIL ACTION
+       COPY TO CLIPBOARD ACTIONS (EMAIL & DISCORD)
        ====================================================================== */
+    async function copyText(text, successMessage) {
+        if (!text) return;
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(text);
+            } else {
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                temp.setAttribute('readonly', '');
+                temp.style.position = 'absolute';
+                temp.style.left = '-9999px';
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+            }
+            showToast(successMessage);
+        } catch (err) {
+            showToast(text);
+        }
+    }
+
     function initCopyEmail() {
         const copyBtn = document.getElementById('copyEmailBtn');
-        if (!copyBtn) return;
+        if (copyBtn) {
+            copyBtn.addEventListener('click', () => {
+                const email = copyBtn.getAttribute('data-email') || '';
+                copyText(email, `Copied ${email} to clipboard`);
+            });
+        }
 
-        copyBtn.addEventListener('click', async () => {
-            const email = copyBtn.getAttribute('data-email') || '';
-            if (!email) return;
-
-            try {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    await navigator.clipboard.writeText(email);
-                } else {
-                    const temp = document.createElement('textarea');
-                    temp.value = email;
-                    temp.setAttribute('readonly', '');
-                    temp.style.position = 'absolute';
-                    temp.style.left = '-9999px';
-                    document.body.appendChild(temp);
-                    temp.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(temp);
-                }
-                showToast(`Copied ${email} to clipboard`);
-            } catch (err) {
-                showToast(`Email: ${email}`);
-            }
-        });
+        const discordBtn = document.getElementById('copyDiscordBtn');
+        if (discordBtn) {
+            discordBtn.addEventListener('click', () => {
+                const handle = discordBtn.getAttribute('data-copy') || '';
+                copyText(handle, `Copied Discord: ${handle}`);
+            });
+        }
     }
 
     /* ======================================================================
@@ -1298,7 +1294,6 @@ console.log(
         initScrollSpy();
         initMobileMenu();
         initScrollReveal();
-        initCardSpotlights();
         initPortraitLightning();
         initRpgStatsCard();
         initInteractiveTimeline();
