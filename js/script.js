@@ -8,7 +8,7 @@ console.log(
                                            |_|
 
         Checking my code? Don't be shy — I don't bite and I'd love to chat,
-        whether it's about AI video editing, creative workflows, manga,
+        whether it's about AI video editing, vibe coding, manga,
         manhwa, or anything in between.
 
         - Justin Marc (JustNoob-Dev)
@@ -30,9 +30,6 @@ console.log(
             .replace(/'/g, '&#39;');
     }
 
-    /**
-     * Parses YouTube (watch?v=, youtu.be/, shorts/, embed/), Google Drive, Vimeo, or direct MP4 URLs.
-     */
     function parseVideoSource(rawUrl) {
         const url = (rawUrl || '').trim();
         if (!url) return { type: 'pending' };
@@ -53,21 +50,19 @@ console.log(
 
         const driveMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([A-Za-z0-9_-]+)/);
         if (driveMatch && driveMatch[1]) {
-            const id = driveMatch[1];
             return {
                 type: 'drive',
-                id,
-                embedUrl: `https://drive.google.com/file/d/${id}/preview`
+                id: driveMatch[1],
+                embedUrl: `https://drive.google.com/file/d/${driveMatch[1]}/preview`
             };
         }
 
         const vimeoMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
         if (vimeoMatch && vimeoMatch[1]) {
-            const id = vimeoMatch[1];
             return {
                 type: 'vimeo',
-                id,
-                embedUrl: `https://player.vimeo.com/video/${id}?autoplay=1`
+                id: vimeoMatch[1],
+                embedUrl: `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1`
             };
         }
 
@@ -79,41 +74,66 @@ console.log(
     }
 
     /* ======================================================================
-       TOAST NOTIFICATION
+       TOAST & COPY-TO-CLIPBOARD
        ====================================================================== */
     let toastTimer = null;
 
     function showToast(message) {
         const toast = document.getElementById('toast');
         if (!toast) return;
-
         toast.textContent = message;
         toast.hidden = false;
-
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
             toast.hidden = true;
-        }, 2600);
+        }, 2400);
+    }
+
+    async function copyText(text, successMessage) {
+        if (!text) return;
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(text);
+            } else {
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                temp.setAttribute('readonly', '');
+                temp.style.position = 'absolute';
+                temp.style.left = '-9999px';
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+            }
+            showToast(successMessage || `Copied ${text}`);
+        } catch (err) {
+            showToast(text);
+        }
+    }
+
+    function initCopyButtons() {
+        document.querySelectorAll('[data-copy]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const text = btn.getAttribute('data-copy') || '';
+                const msg = btn.getAttribute('data-copy-msg') || `Copied ${text}`;
+                copyText(text, msg);
+            });
+        });
     }
 
     /* ======================================================================
-       SCROLL PROGRESS & HEADER STATE (rAF-throttled, passive)
+       SCROLL PROGRESS & SIDEBAR SCROLL SPY
        ====================================================================== */
-    function initScrollChrome() {
-        const header = document.getElementById('siteHeader');
+    function initScrollProgress() {
         const progressBar = document.getElementById('scrollProgress');
-        let ticking = false;
+        if (!progressBar) return;
 
+        let ticking = false;
         function update() {
             const scrollY = window.scrollY || window.pageYOffset;
-            if (header) {
-                header.classList.toggle('scrolled', scrollY > 24);
-            }
-            if (progressBar) {
-                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-                const ratio = maxScroll > 0 ? Math.min(Math.max(scrollY / maxScroll, 0), 1) : 0;
-                progressBar.style.transform = `scaleX(${ratio})`;
-            }
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = maxScroll > 0 ? Math.min(Math.max(scrollY / maxScroll, 0), 1) : 0;
+            progressBar.style.transform = `scaleX(${ratio})`;
             ticking = false;
         }
 
@@ -127,15 +147,11 @@ console.log(
             },
             { passive: true }
         );
-
         update();
     }
 
-    /* ======================================================================
-       SCROLL SPY (IntersectionObserver)
-       ====================================================================== */
     function initScrollSpy() {
-        const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
+        const navLinks = Array.from(document.querySelectorAll('.sidebar-nav .nav-link[href^="#"]'));
         const sections = navLinks
             .map((link) => document.querySelector(link.getAttribute('href')))
             .filter(Boolean);
@@ -154,7 +170,7 @@ console.log(
                 });
             },
             {
-                rootMargin: '-38% 0px -52% 0px',
+                rootMargin: '-28% 0px -58% 0px',
                 threshold: 0
             }
         );
@@ -163,17 +179,19 @@ console.log(
     }
 
     /* ======================================================================
-       MOBILE MENU DRAWER
+       MOBILE SIDEBAR DRAWER
        ====================================================================== */
-    function initMobileMenu() {
+    function initMobileSidebar() {
         const toggleBtn = document.getElementById('menuToggle');
-        const navMenu = document.getElementById('navMenu');
-        if (!toggleBtn || !navMenu) return;
+        const sidebar = document.getElementById('siteSidebar');
+        const backdrop = document.getElementById('sidebarBackdrop');
+        if (!toggleBtn || !sidebar) return;
 
         const icon = toggleBtn.querySelector('i');
 
         function setOpen(open) {
-            navMenu.classList.toggle('is-open', open);
+            sidebar.classList.toggle('is-open', open);
+            if (backdrop) backdrop.hidden = !open;
             toggleBtn.setAttribute('aria-expanded', String(open));
             toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
             if (icon) {
@@ -183,15 +201,19 @@ console.log(
         }
 
         toggleBtn.addEventListener('click', () => {
-            setOpen(!navMenu.classList.contains('is-open'));
+            setOpen(!sidebar.classList.contains('is-open'));
         });
 
-        navMenu.querySelectorAll('a').forEach((link) => {
+        if (backdrop) {
+            backdrop.addEventListener('click', () => setOpen(false));
+        }
+
+        sidebar.querySelectorAll('a').forEach((link) => {
             link.addEventListener('click', () => setOpen(false));
         });
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && navMenu.classList.contains('is-open')) {
+            if (e.key === 'Escape' && sidebar.classList.contains('is-open')) {
                 setOpen(false);
                 toggleBtn.focus();
             }
@@ -199,43 +221,55 @@ console.log(
     }
 
     /* ======================================================================
-       SCROLL REVEAL (IntersectionObserver)
+       INTERACTIVE VOXEL MASCOT BADGE (cycles through all 5 custom poses!)
        ====================================================================== */
-    let revealObserver = null;
+    function initMascotWidget() {
+        const widget = document.getElementById('mascotWidget');
+        const caption = document.getElementById('mascotCaption');
+        if (!widget) return;
 
-    function initScrollReveal() {
-        const elements = document.querySelectorAll('.reveal');
-        if (!('IntersectionObserver' in window)) {
-            elements.forEach((el) => el.classList.add('is-visible'));
-            return;
-        }
-
-        revealObserver = new IntersectionObserver(
-            (entries, obs) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        obs.unobserve(entry.target);
-                    }
-                });
+        const poses = [
+            {
+                pose: 'smile',
+                html: 'Yes, that\'s Gengar on my shirt.<br><span class="caption-accent">Click me to switch pose!</span>'
             },
             {
-                rootMargin: '0px 0px -48px 0px',
-                threshold: 0.08
+                pose: 'camera',
+                html: 'Rolling AI UGC ads &amp; VSLs.<br><span class="caption-accent">Click for next pose</span>'
+            },
+            {
+                pose: 'laptop',
+                html: 'Vibe coding &amp; cutting in CapCut.<br><span class="caption-accent">Click for next pose</span>'
+            },
+            {
+                pose: 'wave',
+                html: 'Hey! Thanks for stopping by.<br><span class="caption-accent">Click for next pose</span>'
+            },
+            {
+                pose: 'hang',
+                html: 'Just hanging around here.<br><span class="caption-accent">Click to reset</span>'
             }
-        );
+        ];
 
-        elements.forEach((el) => revealObserver.observe(el));
+        let idx = 0;
+
+        widget.addEventListener('click', () => {
+            idx = (idx + 1) % poses.length;
+            const current = poses[idx];
+            widget.setAttribute('data-pose', current.pose);
+            if (caption) {
+                caption.innerHTML = current.html;
+            }
+        });
     }
 
     /* ======================================================================
-       VIDEO PORTFOLIO GRID & FILTERS
+       VIDEO PORTFOLIO GRID & LIGHTBOX
        ====================================================================== */
     function initPortfolio() {
         const grid = document.getElementById('videoGrid');
         const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
         const videos = Array.isArray(window.PORTFOLIO_VIDEOS) ? window.PORTFOLIO_VIDEOS : [];
-
         if (!grid) return;
 
         const counts = { all: videos.length };
@@ -282,7 +316,7 @@ console.log(
             }
 
             grid.innerHTML = list
-                .map((video, index) => {
+                .map((video) => {
                     const parsed = parseVideoSource(video.videoUrl);
                     const formatLabel = video.duration
                         ? `${video.aspect} · ${video.duration}`
@@ -293,8 +327,7 @@ console.log(
 
                     return `
                         <article
-                            class="video-card reveal"
-                            style="--reveal-delay: ${Math.min(index * 60, 240)}ms;"
+                            class="video-card"
                             data-video-id="${escapeHtml(video.id)}"
                             tabindex="0"
                             role="button"
@@ -326,29 +359,17 @@ console.log(
                 })
                 .join('');
 
-            // Graceful YouTube maxresdefault -> hqdefault fallback (handles 404 and 120px placeholder)
+            // Graceful YouTube maxresdefault -> hqdefault fallback
             grid.querySelectorAll('img[data-fallback]').forEach((img) => {
                 const fallback = img.getAttribute('data-fallback');
                 if (!fallback) return;
                 const useFallback = () => {
-                    if (img.src !== fallback) {
-                        img.src = fallback;
-                    }
+                    if (img.src !== fallback) img.src = fallback;
                 };
                 img.addEventListener('error', useFallback, { once: true });
                 img.addEventListener('load', () => {
-                    if (img.naturalWidth <= 120) {
-                        useFallback();
-                    }
+                    if (img.naturalWidth <= 120) useFallback();
                 }, { once: true });
-            });
-
-            grid.querySelectorAll('.reveal').forEach((card) => {
-                if (revealObserver) {
-                    revealObserver.observe(card);
-                } else {
-                    card.classList.add('is-visible');
-                }
             });
         }
 
@@ -364,7 +385,7 @@ console.log(
             });
         });
 
-        function handleCardActivate(card) {
+        function handleActivate(card) {
             const id = card.getAttribute('data-video-id');
             const video = videos.find((v) => v.id === id);
             if (video) openVideoModal(video, card);
@@ -372,7 +393,7 @@ console.log(
 
         grid.addEventListener('click', (e) => {
             const card = e.target.closest('.video-card');
-            if (card) handleCardActivate(card);
+            if (card) handleActivate(card);
         });
 
         grid.addEventListener('keydown', (e) => {
@@ -380,7 +401,7 @@ console.log(
                 const card = e.target.closest('.video-card');
                 if (card) {
                     e.preventDefault();
-                    handleCardActivate(card);
+                    handleActivate(card);
                 }
             }
         });
@@ -388,9 +409,6 @@ console.log(
         renderGrid('all');
     }
 
-    /* ======================================================================
-       VIDEO LIGHTBOX MODAL
-       ====================================================================== */
     let activeModal = null;
     let lastFocusedElement = null;
 
@@ -400,23 +418,19 @@ console.log(
         activeModal = modal;
         modal.hidden = false;
         document.body.classList.add('modal-open');
-
         const closeBtn = modal.querySelector('.modal-close');
         if (closeBtn) closeBtn.focus();
     }
 
     function closeActiveModal() {
         if (!activeModal) return;
-
         if (activeModal.id === 'videoModal') {
             const playerWrap = document.getElementById('videoModalPlayer');
             if (playerWrap) playerWrap.innerHTML = '';
         }
-
         activeModal.hidden = true;
         document.body.classList.remove('modal-open');
         activeModal = null;
-
         if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
             lastFocusedElement.focus();
         }
@@ -431,7 +445,6 @@ console.log(
         const descEl = document.getElementById('videoModalDesc');
         const toolsEl = document.getElementById('videoModalTools');
         const playerWrap = document.getElementById('videoModalPlayer');
-
         if (!modal || !dialog || !playerWrap) return;
 
         const parsed = parseVideoSource(video.videoUrl);
@@ -452,7 +465,6 @@ console.log(
             playerWrap.innerHTML = `
                 <video controls autoplay playsinline preload="metadata">
                     <source src="${escapeHtml(parsed.src)}" type="video/mp4">
-                    Your browser does not support HTML5 video playback.
                 </video>
             `;
         } else if (parsed.embedUrl) {
@@ -474,590 +486,13 @@ console.log(
         document.querySelectorAll('[data-close-modal]').forEach((el) => {
             el.addEventListener('click', closeActiveModal);
         });
-
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && activeModal) {
-                closeActiveModal();
-            }
+            if (e.key === 'Escape' && activeModal) closeActiveModal();
         });
     }
 
     /* ======================================================================
-       SCROLL-GUIDED BUDDY
-       Choreographed pose & viewport position per section (smooth GPU glide,
-       zero continuous scroll jiggle).
-       ====================================================================== */
-    function initScrollBuddy() {
-        const buddy = document.getElementById('scrollBuddy');
-        const bubble = document.getElementById('buddyBubble');
-        const hideBtn = document.getElementById('buddyHideBtn');
-        const header = document.getElementById('siteHeader');
-        const portraitStage = document.getElementById('portraitStage');
-        if (!buddy) return;
-
-        const sectionConfig = {
-            home: { pose: 'hang', text: 'Hey, welcome!', bubblePos: 'bottom' },
-            work: { pose: 'camera', text: 'Action! Video ads', bubblePos: 'top' },
-            services: { pose: 'camera', text: 'Built to convert', bubblePos: 'top' },
-            tools: { pose: 'laptop', text: 'Tools & vibe coding', bubblePos: 'top' },
-            about: { pose: 'wave', text: "That's the real me!", bubblePos: 'top' },
-            contact: { pose: 'smile', text: "Let's work together!", bubblePos: 'top' }
-        };
-
-        let currentSection = 'home';
-
-        function computeCoords(sectionId) {
-            const vw = window.innerWidth;
-            const vh = window.innerHeight;
-            const rect = buddy.getBoundingClientRect();
-            const bw = rect.width || 126;
-            const bh = rect.height || 184;
-            const headerH = header ? header.offsetHeight : 76;
-            const isMobile = vw < 768;
-            const edgePad = isMobile ? 12 : 24;
-
-            let x = vw - bw - edgePad;
-            let y = vh - bh - (isMobile ? 12 : 20);
-
-            switch (sectionId) {
-                case 'home':
-                    // Hanging playfully from right under the top header bar
-                    x = isMobile
-                        ? vw - bw - 10
-                        : Math.min(vw - bw - 28, Math.max(vw * 0.78, vw - bw - 88));
-                    y = headerH - 6;
-                    break;
-
-                case 'work':
-                    // Bottom-right corner filming your video portfolio
-                    x = vw - bw - edgePad;
-                    y = vh - bh - (isMobile ? 12 : 20);
-                    break;
-
-                case 'services':
-                    // Upper-right studio vantage on desktop, bottom-right on mobile
-                    x = vw - bw - edgePad;
-                    y = isMobile ? (vh - bh - 12) : Math.min(headerH + 34, vh * 0.22);
-                    break;
-
-                case 'tools':
-                    // Glides smoothly over to the LEFT side with his laptop
-                    x = edgePad;
-                    y = vh - bh - (isMobile ? 12 : 24);
-                    break;
-
-                case 'about':
-                    // Moves right next to Justin's real cutout portrait waving hello
-                    if (!isMobile && portraitStage) {
-                        const pRect = portraitStage.getBoundingClientRect();
-                        const idealX = pRect.left - bw * 0.35;
-                        x = Math.min(Math.max(idealX, 16), Math.max(16, vw * 0.22));
-                        y = vh - bh - 26;
-                    } else {
-                        x = 12;
-                        y = vh - bh - 12;
-                    }
-                    break;
-
-                case 'contact':
-                    // Bottom-right friendly smile beside Contact CTA
-                    x = vw - bw - edgePad;
-                    y = vh - bh - (isMobile ? 12 : 22);
-                    break;
-            }
-
-            // Clamp strictly inside safe viewport bounds
-            x = Math.min(Math.max(x, 8), Math.max(8, vw - bw - 8));
-            y = Math.min(Math.max(y, headerH - 8), Math.max(headerH - 8, vh - bh - 8));
-
-            return { x, y };
-        }
-
-        function applySection(sectionId, forcePosition) {
-            const cfg = sectionConfig[sectionId];
-            if (!cfg) return;
-            if (!forcePosition && sectionId === currentSection) return;
-
-            currentSection = sectionId;
-            buddy.setAttribute('data-pose', cfg.pose);
-            buddy.setAttribute('data-bubble-pos', cfg.bubblePos);
-            if (bubble) {
-                bubble.textContent = cfg.text;
-            }
-
-            // Measure after bubble text updates so width stays clamped inside viewport
-            const { x, y } = computeCoords(sectionId);
-            buddy.style.setProperty('--bx', `${Math.round(x)}px`);
-            buddy.style.setProperty('--by', `${Math.round(y)}px`);
-            buddy.classList.add('is-ready');
-        }
-
-        if (hideBtn) {
-            hideBtn.addEventListener('click', () => {
-                buddy.classList.add('is-hidden');
-            });
-        }
-
-        // Initial placement on Home (hanging from header!)
-        window.requestAnimationFrame(() => applySection('home', true));
-
-        let resizeTimer = null;
-        window.addEventListener('resize', () => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(() => applySection(currentSection, true), 120);
-        });
-
-        const sections = Object.keys(sectionConfig)
-            .map((id) => document.getElementById(id))
-            .filter(Boolean);
-
-        if (!sections.length || !('IntersectionObserver' in window)) return;
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        applySection(entry.target.id, false);
-                    }
-                });
-            },
-            {
-                rootMargin: '-35% 0px -45% 0px',
-                threshold: 0
-            }
-        );
-
-        sections.forEach((section) => observer.observe(section));
-    }
-
-    /* ======================================================================
-       COPY TO CLIPBOARD ACTIONS (EMAIL & DISCORD)
-       ====================================================================== */
-    async function copyText(text, successMessage) {
-        if (!text) return;
-        try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                await navigator.clipboard.writeText(text);
-            } else {
-                const temp = document.createElement('textarea');
-                temp.value = text;
-                temp.setAttribute('readonly', '');
-                temp.style.position = 'absolute';
-                temp.style.left = '-9999px';
-                document.body.appendChild(temp);
-                temp.select();
-                document.execCommand('copy');
-                document.body.removeChild(temp);
-            }
-            showToast(successMessage);
-        } catch (err) {
-            showToast(text);
-        }
-    }
-
-    function initCopyEmail() {
-        const copyBtn = document.getElementById('copyEmailBtn');
-        if (copyBtn) {
-            copyBtn.addEventListener('click', () => {
-                const email = copyBtn.getAttribute('data-email') || '';
-                copyText(email, `Copied ${email} to clipboard`);
-            });
-        }
-
-        const discordBtn = document.getElementById('copyDiscordBtn');
-        if (discordBtn) {
-            discordBtn.addEventListener('click', () => {
-                const handle = discordBtn.getAttribute('data-copy') || '';
-                copyText(handle, `Copied Discord: ${handle}`);
-            });
-        }
-    }
-
-    /* ======================================================================
-       PORTRAIT ELECTRIC VIOLET LIGHTNING & PARALLAX
-       Full-width bolts erupt from the portrait out to the browser edges on hover/tap.
-       ====================================================================== */
-    function initPortraitLightning() {
-        const aboutSection = document.getElementById('about');
-        const stage = document.getElementById('portraitStage');
-        const canvas = document.getElementById('portraitLightning');
-        if (!aboutSection || !stage || !canvas) return;
-
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let width = 0;
-        let height = 0;
-        let dpr = 1;
-        let origin = { cx: 0, cy: 0, rx: 120, ry: 140 };
-        let isEnergized = false;
-        let rafId = null;
-        let tapTimer = null;
-        let bolts = [];
-        let sparks = [];
-        let lastSpawn = 0;
-        let pointer = { x: 0, y: 0, active: false };
-
-        function resizeCanvas() {
-            const secRect = aboutSection.getBoundingClientRect();
-            const stageRect = stage.getBoundingClientRect();
-            if (!secRect.width || !secRect.height) return;
-
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
-            width = secRect.width;
-            height = secRect.height;
-            canvas.width = Math.round(width * dpr);
-            canvas.height = Math.round(height * dpr);
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-            origin = {
-                cx: (stageRect.left - secRect.left) + stageRect.width * 0.5,
-                cy: (stageRect.top - secRect.top) + stageRect.height * 0.48,
-                rx: stageRect.width * 0.34,
-                ry: stageRect.height * 0.36
-            };
-        }
-
-        function buildJaggedPath(x1, y1, x2, y2, displacement, depth) {
-            if (depth <= 0) {
-                return [{ x: x1, y: y1 }, { x: x2, y: y2 }];
-            }
-            const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * displacement;
-            const midY = (y1 + y2) / 2 + (Math.random() - 0.5) * displacement;
-            const left = buildJaggedPath(x1, y1, midX, midY, displacement * 0.56, depth - 1);
-            const right = buildJaggedPath(midX, midY, x2, y2, displacement * 0.56, depth - 1);
-            return left.slice(0, -1).concat(right);
-        }
-
-        /**
-         * Casts a ray from (sx, sy) along angle all the way to the browser/section boundary.
-         */
-        function rayToEdge(sx, sy, angle) {
-            const dx = Math.cos(angle);
-            const dy = Math.sin(angle);
-            let tMin = Infinity;
-
-            if (dx > 0.0001) tMin = Math.min(tMin, (width - sx) / dx);
-            else if (dx < -0.0001) tMin = Math.min(tMin, (0 - sx) / dx);
-
-            if (dy > 0.0001) tMin = Math.min(tMin, (height - sy) / dy);
-            else if (dy < -0.0001) tMin = Math.min(tMin, (0 - sy) / dy);
-
-            // Slight overshoot past edge so bolts visibly reach the exact viewport edge
-            const dist = Math.min(tMin + 24, Math.hypot(width, height));
-            return {
-                x: sx + dx * dist,
-                y: sy + dy * dist,
-                dist
-            };
-        }
-
-        function spawnBolt(aimTowardPointer) {
-            const { cx, cy, rx, ry } = origin;
-
-            // Choose angles radiating across left, upper-left, top, upper-right, right, and lower sides
-            let angle;
-            if (aimTowardPointer && pointer.active) {
-                angle = Math.atan2(pointer.y - cy, pointer.x - cx) + (Math.random() - 0.5) * 0.55;
-            } else {
-                const bands = [
-                    -Math.PI * 0.98 + Math.random() * 0.45, // left & upper-left
-                    -Math.PI * 0.62 + Math.random() * 0.24, // top
-                    -Math.PI * 0.35 + Math.random() * 0.55, // upper-right & right
-                    Math.PI * 0.05 + Math.random() * 0.28,  // lower-right
-                    Math.PI * 0.72 + Math.random() * 0.28   // lower-left
-                ];
-                angle = bands[Math.floor(Math.random() * bands.length)];
-            }
-
-            const startX = cx + Math.cos(angle) * rx;
-            const startY = cy + Math.sin(angle) * ry;
-            const edge = rayToEdge(startX, startY, angle + (Math.random() - 0.5) * 0.16);
-
-            // Scale jagged displacement with bolt length so long cross-screen arcs look wild & natural
-            const displacement = Math.min(Math.max(edge.dist * 0.22, 48), 135);
-            const depth = edge.dist > 360 ? 5 : 4;
-            const mainPoints = buildJaggedPath(startX, startY, edge.x, edge.y, displacement, depth);
-            const branches = [];
-
-            // Add 1-3 dramatic branching forks along the full-width bolt
-            const branchCount = edge.dist > 320 ? (2 + Math.floor(Math.random() * 2)) : 1;
-            for (let b = 0; b < branchCount; b++) {
-                if (mainPoints.length <= 6) break;
-                const forkIdx = 2 + Math.floor(Math.random() * (mainPoints.length - 5));
-                const fp = mainPoints[forkIdx];
-                const forkAngle = angle + (Math.random() > 0.5 ? 1 : -1) * (0.35 + Math.random() * 0.55);
-                const forkLen = 70 + Math.random() * Math.min(edge.dist * 0.42, 220);
-                branches.push(
-                    buildJaggedPath(
-                        fp.x,
-                        fp.y,
-                        fp.x + Math.cos(forkAngle) * forkLen,
-                        fp.y + Math.sin(forkAngle) * forkLen,
-                        Math.min(forkLen * 0.28, 56),
-                        3
-                    )
-                );
-            }
-
-            bolts.push({
-                mainPoints,
-                branches,
-                life: 1,
-                decay: 0.045 + Math.random() * 0.035,
-                thickness: 1.6 + Math.random() * 1.4
-            });
-
-            // Emit glowing violet sparks shooting outward
-            for (let i = 0; i < 3; i++) {
-                sparks.push({
-                    x: startX + (Math.random() - 0.5) * 24,
-                    y: startY + (Math.random() - 0.5) * 24,
-                    vx: Math.cos(angle) * (1.2 + Math.random() * 2.6),
-                    vy: Math.sin(angle) * (1.2 + Math.random() * 2.6) - 0.25,
-                    r: 1.3 + Math.random() * 2.0,
-                    life: 1,
-                    decay: 0.024 + Math.random() * 0.022
-                });
-            }
-        }
-
-        function strokePolyline(points, lineWidth, strokeStyle, shadowBlur, shadowColor) {
-            if (!points || points.length < 2) return;
-            ctx.beginPath();
-            ctx.moveTo(points[0].x, points[0].y);
-            for (let i = 1; i < points.length; i++) {
-                ctx.lineTo(points[i].x, points[i].y);
-            }
-            ctx.lineWidth = lineWidth;
-            ctx.strokeStyle = strokeStyle;
-            ctx.shadowBlur = shadowBlur;
-            ctx.shadowColor = shadowColor;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.stroke();
-        }
-
-        function renderFrame(timestamp) {
-            ctx.clearRect(0, 0, width, height);
-
-            if (isEnergized && !reducedMotion && timestamp - lastSpawn > 105) {
-                spawnBolt(false);
-                if (Math.random() < 0.55) spawnBolt(true);
-                lastSpawn = timestamp;
-            }
-
-            for (let i = bolts.length - 1; i >= 0; i--) {
-                const bolt = bolts[i];
-                const alpha = Math.max(bolt.life, 0);
-
-                // Wide outer violet glow
-                strokePolyline(
-                    bolt.mainPoints,
-                    bolt.thickness * 3.4,
-                    `rgba(139, 92, 246, ${(alpha * 0.42).toFixed(3)})`,
-                    26,
-                    'rgba(168, 85, 247, 0.92)'
-                );
-                // Bright electric lavender-white core
-                strokePolyline(
-                    bolt.mainPoints,
-                    bolt.thickness,
-                    `rgba(245, 232, 255, ${(alpha * 0.94).toFixed(3)})`,
-                    12,
-                    'rgba(192, 132, 252, 0.95)'
-                );
-
-                // Secondary branches
-                bolt.branches.forEach((branch) => {
-                    strokePolyline(
-                        branch,
-                        bolt.thickness * 1.9,
-                        `rgba(168, 85, 247, ${(alpha * 0.34).toFixed(3)})`,
-                        16,
-                        'rgba(139, 92, 246, 0.85)'
-                    );
-                    strokePolyline(
-                        branch,
-                        bolt.thickness * 0.7,
-                        `rgba(233, 213, 255, ${(alpha * 0.78).toFixed(3)})`,
-                        8,
-                        'rgba(192, 132, 252, 0.9)'
-                    );
-                });
-
-                bolt.life -= bolt.decay;
-                if (bolt.life <= 0) bolts.splice(i, 1);
-            }
-
-            for (let i = sparks.length - 1; i >= 0; i--) {
-                const s = sparks[i];
-                ctx.beginPath();
-                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(216, 180, 254, ${(s.life * 0.85).toFixed(3)})`;
-                ctx.shadowBlur = 12;
-                ctx.shadowColor = 'rgba(139, 92, 246, 0.9)';
-                ctx.fill();
-
-                s.x += s.vx;
-                s.y += s.vy;
-                s.life -= s.decay;
-                if (s.life <= 0) sparks.splice(i, 1);
-            }
-
-            ctx.shadowBlur = 0;
-
-            if (isEnergized || bolts.length > 0 || sparks.length > 0) {
-                rafId = window.requestAnimationFrame(renderFrame);
-            } else {
-                rafId = null;
-            }
-        }
-
-        function startEnergy() {
-            resizeCanvas();
-            isEnergized = true;
-            stage.classList.add('is-energized');
-            aboutSection.classList.add('is-energized');
-            if (!reducedMotion) {
-                spawnBolt(false);
-                spawnBolt(false);
-                spawnBolt(true);
-                if (!rafId) {
-                    rafId = window.requestAnimationFrame(renderFrame);
-                }
-            }
-        }
-
-        function stopEnergy() {
-            isEnergized = false;
-            pointer.active = false;
-            stage.classList.remove('is-energized');
-            aboutSection.classList.remove('is-energized');
-            stage.style.setProperty('--px', '0px');
-            stage.style.setProperty('--py', '0px');
-        }
-
-        stage.addEventListener('pointerenter', (e) => {
-            if (e.pointerType === 'touch') return;
-            startEnergy();
-        });
-
-        stage.addEventListener('pointermove', (e) => {
-            if (e.pointerType === 'touch' || reducedMotion) return;
-            const secRect = aboutSection.getBoundingClientRect();
-            const stageRect = stage.getBoundingClientRect();
-            const nx = Math.min(Math.max((e.clientX - stageRect.left) / stageRect.width, 0), 1);
-            const ny = Math.min(Math.max((e.clientY - stageRect.top) / stageRect.height, 0), 1);
-
-            pointer = {
-                x: e.clientX - secRect.left,
-                y: e.clientY - secRect.top,
-                active: true
-            };
-
-            const px = (nx - 0.5) * 10;
-            const py = (ny - 0.5) * 8;
-            stage.style.setProperty('--px', `${px.toFixed(1)}px`);
-            stage.style.setProperty('--py', `${py.toFixed(1)}px`);
-        });
-
-        stage.addEventListener('pointerleave', () => {
-            stopEnergy();
-        });
-
-        // Mobile tap-to-surge interaction
-        stage.addEventListener('click', () => {
-            if (window.matchMedia('(pointer: fine)').matches) return;
-            clearTimeout(tapTimer);
-            startEnergy();
-            tapTimer = setTimeout(stopEnergy, 2400);
-        });
-
-        // Allow other interactions (like opening RPG Character Stats) to trigger a brief lightning surge
-        window.addEventListener('portrait:surge', (e) => {
-            if (isEnergized && pointer.active) return;
-            const duration = (e.detail && e.detail.duration) || 1200;
-            clearTimeout(tapTimer);
-            startEnergy();
-            tapTimer = setTimeout(() => {
-                if (!pointer.active) stopEnergy();
-            }, duration);
-        });
-
-        window.addEventListener('resize', () => {
-            if (isEnergized) resizeCanvas();
-        });
-    }
-
-    /* ======================================================================
-       INTERACTIVE RPG CHARACTER STATS TOGGLE
-       ====================================================================== */
-    function initRpgStatsCard() {
-        const toggleBtn = document.getElementById('rpgStatsToggle');
-        const toggleLabel = document.getElementById('rpgStatsToggleLabel');
-        const bioPanel = document.getElementById('aboutBioPanel');
-        const statsCard = document.getElementById('rpgStatsCard');
-        if (!toggleBtn || !bioPanel || !statsCard) return;
-
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const numEls = Array.from(statsCard.querySelectorAll('.rpg-skill-num'));
-        let isOpen = false;
-
-        function animateNumbers() {
-            if (reducedMotion) {
-                numEls.forEach((el) => {
-                    el.textContent = el.getAttribute('data-target') || '0';
-                });
-                return;
-            }
-
-            const duration = 700;
-            const start = performance.now();
-
-            function step(now) {
-                const progress = Math.min((now - start) / duration, 1);
-                const eased = 1 - Math.pow(1 - progress, 3);
-                numEls.forEach((el) => {
-                    const target = Number(el.getAttribute('data-target') || 0);
-                    el.textContent = String(Math.round(target * eased));
-                });
-                if (progress < 1) {
-                    window.requestAnimationFrame(step);
-                }
-            }
-
-            window.requestAnimationFrame(step);
-        }
-
-        toggleBtn.addEventListener('click', () => {
-            isOpen = !isOpen;
-            toggleBtn.setAttribute('aria-expanded', String(isOpen));
-            if (toggleLabel) {
-                toggleLabel.textContent = isOpen ? 'Hide stats' : 'View stats';
-            }
-
-            if (isOpen) {
-                bioPanel.hidden = true;
-                statsCard.hidden = false;
-                statsCard.classList.remove('is-filled');
-                void statsCard.offsetWidth;
-                statsCard.classList.add('is-filled');
-                animateNumbers();
-                window.dispatchEvent(new CustomEvent('portrait:surge', { detail: { duration: 1300 } }));
-            } else {
-                statsCard.classList.remove('is-filled');
-                statsCard.hidden = true;
-                bioPanel.hidden = false;
-            }
-        });
-    }
-
-    /* ======================================================================
-       INTERACTIVE MINECRAFT AVATAR NLE TIMELINE
-       Avatar walks across voxel blocks, follows cursor, flips direction,
-       and jumps with +XP orbs on block change or click/tap!
+       INTERACTIVE MINECRAFT NLE TIMELINE
        ====================================================================== */
     function initInteractiveTimeline() {
         const timeline = document.getElementById('heroTimeline');
@@ -1070,14 +505,12 @@ console.log(
 
         const clips = Array.from(tracks.querySelectorAll('.track-clip'));
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        // Clip boundary thresholds matching 28%, 24%, 26%, 22%
         const clipBounds = [0.28, 0.52, 0.78, 1.01];
 
-        let pos = 0.04;          // current normalized position [0.03 .. 0.97]
+        let pos = 0.04;
         let targetPos = 0.04;
         let isScrubbing = false;
-        let direction = 1;       // 1 = right, -1 = left
+        let direction = 1;
         let activeClipIdx = -1;
         let lastTime = 0;
         let jumpTimeout = null;
@@ -1106,7 +539,7 @@ console.log(
                 pop.className = 'mc-xp-pop';
                 pop.textContent = label;
                 pop.style.left = leftPct;
-                pop.style.bottom = '46px';
+                pop.style.bottom = '42px';
                 fxLayer.appendChild(pop);
                 setTimeout(() => pop.remove(), 980);
             }
@@ -1115,9 +548,9 @@ console.log(
                 const orb = document.createElement('span');
                 orb.className = 'mc-xp-orb';
                 orb.style.left = leftPct;
-                orb.style.bottom = '16px';
-                const ox = ((Math.random() - 0.5) * 54).toFixed(0);
-                const oy = (-18 - Math.random() * 34).toFixed(0);
+                orb.style.bottom = '14px';
+                const ox = ((Math.random() - 0.5) * 50).toFixed(0);
+                const oy = (-16 - Math.random() * 30).toFixed(0);
                 orb.style.setProperty('--ox', `${ox}px`);
                 orb.style.setProperty('--oy', `${oy}px`);
                 fxLayer.appendChild(orb);
@@ -1127,7 +560,6 @@ console.log(
 
         function triggerJump(showText) {
             walker.classList.remove('is-jumping');
-            // Force reflow so rapid clicks re-trigger jump cleanly
             void walker.offsetWidth;
             walker.classList.add('is-jumping');
             clearTimeout(jumpTimeout);
@@ -1143,13 +575,8 @@ console.log(
             walker.style.left = `${(clamped * 100).toFixed(2)}%`;
             walker.classList.toggle('is-facing-left', movingDir < 0);
 
-            if (xpFill) {
-                xpFill.style.width = `${(clamped * 100).toFixed(1)}%`;
-            }
-
-            if (liveTc) {
-                liveTc.textContent = formatTimecode(clamped);
-            }
+            if (xpFill) xpFill.style.width = `${(clamped * 100).toFixed(1)}%`;
+            if (liveTc) liveTc.textContent = formatTimecode(clamped);
 
             const idx = getClipIndex(clamped);
             if (idx !== activeClipIdx) {
@@ -1159,8 +586,7 @@ console.log(
                 const now = performance.now();
                 if (now - lastOrbTime > 450) {
                     lastOrbTime = now;
-                    const label = idx === clips.length - 1 ? 'LEVEL UP!' : '+XP';
-                    spawnXpBurst(clamped, label, 2);
+                    spawnXpBurst(clamped, idx === clips.length - 1 ? 'LEVEL UP!' : '+XP', 2);
                 }
             }
         }
@@ -1177,12 +603,9 @@ console.log(
                     pos += diff * Math.min(dt * 12, 1);
                 }
             } else {
-                // Smooth auto-walk from 00:00 -> 01:00 then loop back cleanly
                 direction = 1;
                 pos += dt * 0.095;
-                if (pos > 0.97) {
-                    pos = 0.03;
-                }
+                if (pos > 0.97) pos = 0.03;
             }
 
             updateVisuals(pos, direction);
@@ -1191,9 +614,8 @@ console.log(
 
         function setScrubFromEvent(clientX) {
             const rect = tracks.getBoundingClientRect();
-            const ratio = Math.min(Math.max((clientX - rect.left) / rect.width, 0.03), 0.97);
+            targetPos = Math.min(Math.max((clientX - rect.left) / rect.width, 0.03), 0.97);
             isScrubbing = true;
-            targetPos = ratio;
             timeline.classList.add('is-scrubbing');
         }
 
@@ -1229,55 +651,339 @@ console.log(
     }
 
     /* ======================================================================
-       3D MICRO-TILT ON VIDEO CARDS & MAGNETIC PRIMARY BUTTONS
+       PORTRAIT ELECTRIC VIOLET LIGHTNING & PARALLAX (About section)
        ====================================================================== */
-    function initInteractivePolish() {
-        const finePointer = window.matchMedia('(pointer: fine)').matches;
+    function initPortraitLightning() {
+        const aboutSection = document.getElementById('about');
+        const stage = document.getElementById('portraitStage');
+        const canvas = document.getElementById('portraitLightning');
+        if (!aboutSection || !stage || !canvas) return;
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!finePointer || reducedMotion) return;
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let origin = { cx: 0, cy: 0, rx: 110, ry: 125 };
+        let isEnergized = false;
+        let rafId = null;
+        let tapTimer = null;
+        let bolts = [];
+        let sparks = [];
+        let lastSpawn = 0;
+        let pointer = { x: 0, y: 0, active: false };
 
-        // 3D Micro-Tilt on Video Portfolio Cards (delegated for filtered re-renders)
-        const grid = document.getElementById('videoGrid');
-        if (grid) {
-            let activeCard = null;
+        function resizeCanvas() {
+            const secRect = aboutSection.getBoundingClientRect();
+            const stageRect = stage.getBoundingClientRect();
+            if (!secRect.width || !secRect.height) return;
 
-            grid.addEventListener('pointermove', (e) => {
-                const card = e.target.closest('.video-card');
-                if (activeCard && activeCard !== card) {
-                    activeCard.style.transform = '';
-                }
-                activeCard = card;
-                if (!card) return;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = secRect.width;
+            height = secRect.height;
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-                const rect = card.getBoundingClientRect();
-                const nx = (e.clientX - rect.left) / rect.width - 0.5;
-                const ny = (e.clientY - rect.top) / rect.height - 0.5;
-                const rotX = (-ny * 6.5).toFixed(2);
-                const rotY = (nx * 6.5).toFixed(2);
-
-                card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px)`;
-            });
-
-            grid.addEventListener('pointerleave', () => {
-                if (activeCard) {
-                    activeCard.style.transform = '';
-                    activeCard = null;
-                }
-            });
+            origin = {
+                cx: (stageRect.left - secRect.left) + stageRect.width * 0.5,
+                cy: (stageRect.top - secRect.top) + stageRect.height * 0.48,
+                rx: stageRect.width * 0.34,
+                ry: stageRect.height * 0.36
+            };
         }
 
-        // Subtle Magnetic Pull on Primary CTA Buttons
-        document.querySelectorAll('.btn--primary').forEach((btn) => {
-            btn.addEventListener('pointermove', (e) => {
-                const rect = btn.getBoundingClientRect();
-                const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
-                const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 6;
-                btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px, 0)`;
+        function buildJaggedPath(x1, y1, x2, y2, displacement, depth) {
+            if (depth <= 0) return [{ x: x1, y: y1 }, { x: x2, y: y2 }];
+            const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * displacement;
+            const midY = (y1 + y2) / 2 + (Math.random() - 0.5) * displacement;
+            const left = buildJaggedPath(x1, y1, midX, midY, displacement * 0.56, depth - 1);
+            const right = buildJaggedPath(midX, midY, x2, y2, displacement * 0.56, depth - 1);
+            return left.slice(0, -1).concat(right);
+        }
+
+        function rayToEdge(sx, sy, angle) {
+            const dx = Math.cos(angle);
+            const dy = Math.sin(angle);
+            let tMin = Infinity;
+            if (dx > 0.0001) tMin = Math.min(tMin, (width - sx) / dx);
+            else if (dx < -0.0001) tMin = Math.min(tMin, (0 - sx) / dx);
+            if (dy > 0.0001) tMin = Math.min(tMin, (height - sy) / dy);
+            else if (dy < -0.0001) tMin = Math.min(tMin, (0 - sy) / dy);
+
+            const dist = Math.min(tMin + 20, Math.hypot(width, height));
+            return { x: sx + dx * dist, y: sy + dy * dist, dist };
+        }
+
+        function spawnBolt(aimTowardPointer) {
+            const { cx, cy, rx, ry } = origin;
+            let angle;
+            if (aimTowardPointer && pointer.active) {
+                angle = Math.atan2(pointer.y - cy, pointer.x - cx) + (Math.random() - 0.5) * 0.55;
+            } else {
+                const bands = [
+                    -Math.PI * 0.98 + Math.random() * 0.45,
+                    -Math.PI * 0.62 + Math.random() * 0.24,
+                    -Math.PI * 0.35 + Math.random() * 0.55,
+                    Math.PI * 0.05 + Math.random() * 0.28,
+                    Math.PI * 0.72 + Math.random() * 0.28
+                ];
+                angle = bands[Math.floor(Math.random() * bands.length)];
+            }
+
+            const startX = cx + Math.cos(angle) * rx;
+            const startY = cy + Math.sin(angle) * ry;
+            const edge = rayToEdge(startX, startY, angle + (Math.random() - 0.5) * 0.16);
+            const displacement = Math.min(Math.max(edge.dist * 0.22, 42), 120);
+            const depth = edge.dist > 340 ? 5 : 4;
+            const mainPoints = buildJaggedPath(startX, startY, edge.x, edge.y, displacement, depth);
+            const branches = [];
+
+            const branchCount = edge.dist > 300 ? 2 : 1;
+            for (let b = 0; b < branchCount; b++) {
+                if (mainPoints.length <= 6) break;
+                const forkIdx = 2 + Math.floor(Math.random() * (mainPoints.length - 5));
+                const fp = mainPoints[forkIdx];
+                const forkAngle = angle + (Math.random() > 0.5 ? 1 : -1) * (0.35 + Math.random() * 0.55);
+                const forkLen = 60 + Math.random() * Math.min(edge.dist * 0.4, 180);
+                branches.push(
+                    buildJaggedPath(
+                        fp.x,
+                        fp.y,
+                        fp.x + Math.cos(forkAngle) * forkLen,
+                        fp.y + Math.sin(forkAngle) * forkLen,
+                        Math.min(forkLen * 0.28, 48),
+                        3
+                    )
+                );
+            }
+
+            bolts.push({
+                mainPoints,
+                branches,
+                life: 1,
+                decay: 0.048 + Math.random() * 0.035,
+                thickness: 1.5 + Math.random() * 1.3
             });
 
-            btn.addEventListener('pointerleave', () => {
-                btn.style.transform = '';
-            });
+            for (let i = 0; i < 3; i++) {
+                sparks.push({
+                    x: startX + (Math.random() - 0.5) * 20,
+                    y: startY + (Math.random() - 0.5) * 20,
+                    vx: Math.cos(angle) * (1.1 + Math.random() * 2.2),
+                    vy: Math.sin(angle) * (1.1 + Math.random() * 2.2) - 0.2,
+                    r: 1.2 + Math.random() * 1.8,
+                    life: 1,
+                    decay: 0.026 + Math.random() * 0.022
+                });
+            }
+        }
+
+        function strokePolyline(points, lineWidth, strokeStyle, shadowBlur, shadowColor) {
+            if (!points || points.length < 2) return;
+            ctx.beginPath();
+            ctx.moveTo(points[0].x, points[0].y);
+            for (let i = 1; i < points.length; i++) ctx.lineTo(points[i].x, points[i].y);
+            ctx.lineWidth = lineWidth;
+            ctx.strokeStyle = strokeStyle;
+            ctx.shadowBlur = shadowBlur;
+            ctx.shadowColor = shadowColor;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+        }
+
+        function renderFrame(timestamp) {
+            ctx.clearRect(0, 0, width, height);
+
+            if (isEnergized && !reducedMotion && timestamp - lastSpawn > 105) {
+                spawnBolt(false);
+                if (Math.random() < 0.55) spawnBolt(true);
+                lastSpawn = timestamp;
+            }
+
+            for (let i = bolts.length - 1; i >= 0; i--) {
+                const bolt = bolts[i];
+                const alpha = Math.max(bolt.life, 0);
+
+                strokePolyline(
+                    bolt.mainPoints,
+                    bolt.thickness * 3.2,
+                    `rgba(139, 92, 246, ${(alpha * 0.42).toFixed(3)})`,
+                    24,
+                    'rgba(168, 85, 247, 0.92)'
+                );
+                strokePolyline(
+                    bolt.mainPoints,
+                    bolt.thickness,
+                    `rgba(245, 232, 255, ${(alpha * 0.94).toFixed(3)})`,
+                    10,
+                    'rgba(192, 132, 252, 0.95)'
+                );
+
+                bolt.branches.forEach((branch) => {
+                    strokePolyline(
+                        branch,
+                        bolt.thickness * 1.8,
+                        `rgba(168, 85, 247, ${(alpha * 0.34).toFixed(3)})`,
+                        14,
+                        'rgba(139, 92, 246, 0.85)'
+                    );
+                    strokePolyline(
+                        branch,
+                        bolt.thickness * 0.65,
+                        `rgba(233, 213, 255, ${(alpha * 0.78).toFixed(3)})`,
+                        6,
+                        'rgba(192, 132, 252, 0.9)'
+                    );
+                });
+
+                bolt.life -= bolt.decay;
+                if (bolt.life <= 0) bolts.splice(i, 1);
+            }
+
+            for (let i = sparks.length - 1; i >= 0; i--) {
+                const s = sparks[i];
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(216, 180, 254, ${(s.life * 0.85).toFixed(3)})`;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = 'rgba(139, 92, 246, 0.9)';
+                ctx.fill();
+
+                s.x += s.vx;
+                s.y += s.vy;
+                s.life -= s.decay;
+                if (s.life <= 0) sparks.splice(i, 1);
+            }
+
+            ctx.shadowBlur = 0;
+
+            if (isEnergized || bolts.length > 0 || sparks.length > 0) {
+                rafId = window.requestAnimationFrame(renderFrame);
+            } else {
+                rafId = null;
+            }
+        }
+
+        function startEnergy() {
+            resizeCanvas();
+            isEnergized = true;
+            stage.classList.add('is-energized');
+            aboutSection.classList.add('is-energized');
+            if (!reducedMotion) {
+                spawnBolt(false);
+                spawnBolt(false);
+                spawnBolt(true);
+                if (!rafId) rafId = window.requestAnimationFrame(renderFrame);
+            }
+        }
+
+        function stopEnergy() {
+            isEnergized = false;
+            pointer.active = false;
+            stage.classList.remove('is-energized');
+            aboutSection.classList.remove('is-energized');
+            stage.style.setProperty('--px', '0px');
+            stage.style.setProperty('--py', '0px');
+        }
+
+        stage.addEventListener('pointerenter', (e) => {
+            if (e.pointerType !== 'touch') startEnergy();
+        });
+
+        stage.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch' || reducedMotion) return;
+            const secRect = aboutSection.getBoundingClientRect();
+            const stageRect = stage.getBoundingClientRect();
+            const nx = Math.min(Math.max((e.clientX - stageRect.left) / stageRect.width, 0), 1);
+            const ny = Math.min(Math.max((e.clientY - stageRect.top) / stageRect.height, 0), 1);
+            pointer = { x: e.clientX - secRect.left, y: e.clientY - secRect.top, active: true };
+
+            stage.style.setProperty('--px', `${((nx - 0.5) * 9).toFixed(1)}px`);
+            stage.style.setProperty('--py', `${((ny - 0.5) * 7).toFixed(1)}px`);
+        });
+
+        stage.addEventListener('pointerleave', stopEnergy);
+
+        stage.addEventListener('click', () => {
+            if (window.matchMedia('(pointer: fine)').matches) return;
+            clearTimeout(tapTimer);
+            startEnergy();
+            tapTimer = setTimeout(stopEnergy, 2200);
+        });
+
+        window.addEventListener('portrait:surge', (e) => {
+            if (isEnergized && pointer.active) return;
+            const duration = (e.detail && e.detail.duration) || 1200;
+            clearTimeout(tapTimer);
+            startEnergy();
+            tapTimer = setTimeout(() => {
+                if (!pointer.active) stopEnergy();
+            }, duration);
+        });
+
+        window.addEventListener('resize', () => {
+            if (isEnergized) resizeCanvas();
+        });
+    }
+
+    /* ======================================================================
+       RPG CHARACTER STATS CARD TOGGLE
+       ====================================================================== */
+    function initRpgStatsCard() {
+        const toggleBtn = document.getElementById('rpgStatsToggle');
+        const toggleLabel = document.getElementById('rpgStatsToggleLabel');
+        const bioPanel = document.getElementById('aboutBioPanel');
+        const statsCard = document.getElementById('rpgStatsCard');
+        if (!toggleBtn || !bioPanel || !statsCard) return;
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const numEls = Array.from(statsCard.querySelectorAll('.rpg-skill-num'));
+        let isOpen = false;
+
+        function animateNumbers() {
+            if (reducedMotion) {
+                numEls.forEach((el) => {
+                    el.textContent = el.getAttribute('data-target') || '0';
+                });
+                return;
+            }
+            const duration = 680;
+            const start = performance.now();
+
+            function step(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                numEls.forEach((el) => {
+                    const target = Number(el.getAttribute('data-target') || 0);
+                    el.textContent = String(Math.round(target * eased));
+                });
+                if (progress < 1) window.requestAnimationFrame(step);
+            }
+            window.requestAnimationFrame(step);
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            isOpen = !isOpen;
+            toggleBtn.setAttribute('aria-expanded', String(isOpen));
+            if (toggleLabel) toggleLabel.textContent = isOpen ? 'Hide stats' : 'View stats';
+
+            if (isOpen) {
+                bioPanel.hidden = true;
+                statsCard.hidden = false;
+                statsCard.classList.remove('is-filled');
+                void statsCard.offsetWidth;
+                statsCard.classList.add('is-filled');
+                animateNumbers();
+                window.dispatchEvent(new CustomEvent('portrait:surge', { detail: { duration: 1200 } }));
+            } else {
+                statsCard.classList.remove('is-filled');
+                statsCard.hidden = true;
+                bioPanel.hidden = false;
+            }
         });
     }
 
@@ -1286,21 +992,17 @@ console.log(
        ====================================================================== */
     document.addEventListener('DOMContentLoaded', () => {
         const yearEl = document.getElementById('currentYear');
-        if (yearEl) {
-            yearEl.textContent = String(new Date().getFullYear());
-        }
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-        initScrollChrome();
+        initScrollProgress();
         initScrollSpy();
-        initMobileMenu();
-        initScrollReveal();
-        initPortraitLightning();
-        initRpgStatsCard();
+        initMobileSidebar();
+        initMascotWidget();
         initInteractiveTimeline();
         initModals();
         initPortfolio();
-        initInteractivePolish();
-        initScrollBuddy();
-        initCopyEmail();
+        initPortraitLightning();
+        initRpgStatsCard();
+        initCopyButtons();
     });
 })();

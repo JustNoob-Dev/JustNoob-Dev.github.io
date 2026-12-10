@@ -3,30 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Justin Marc | AI Video Editor</title>
-    <meta name="description" content="Justin Marc — Freelance AI video editor making AI UGC ads, VSLs, talking heads, and Pixar-style 3D shorts.">
-    <meta name="theme-color" content="#0b0c10">
+    <title>JM (Justin Marc) — AI Video Editor</title>
+    <meta name="description" content="Hey, I'm Justin Marc — AI-powered video editor, dad, and vibe coder making AI UGC ads, VSLs, talking heads, and Pixar-style 3D shorts.">
+    <meta name="theme-color" content="#16161a">
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://justnoob-dev.github.io/">
-    <meta property="og:title" content="Justin Marc | AI Video Editor">
-    <meta property="og:description" content="AI UGC ads, VSLs, talking heads, and Pixar-style 3D shorts cut with CapCut, HeyGen, Kling AI, ElevenLabs, and Kie.ai.">
+    <meta property="og:title" content="Justin Marc — AI Video Editor">
+    <meta property="og:description" content="AI UGC ads, podcast-style VSLs, talking heads, and Pixar-style 3D shorts cut with CapCut, HeyGen, Kling AI, ElevenLabs, and Kie.ai.">
     <meta property="og:image" content="https://justnoob-dev.github.io/assets/justin-marc.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Justin Marc | AI Video Editor">
-    <meta name="twitter:description" content="Freelance AI video editor making AI UGC ads, VSLs, talking heads, and Pixar-style 3D shorts.">
+    <meta name="twitter:title" content="Justin Marc — AI Video Editor">
+    <meta name="twitter:description" content="AI-powered video editor, dad, and vibe coder.">
     <meta name="twitter:image" content="https://justnoob-dev.github.io/assets/justin-marc.jpg">
 
     <!-- Inline SVG Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c10'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%238b5cf6' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='%23f4f5f7'%3EJM%3C/text%3E%3Ccircle cx='50' cy='16' r='4.5' fill='%23a855f7'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316161a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23a78bfa' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='%23f4f5f7'%3EJM%3C/text%3E%3Ccircle cx='50' cy='16' r='4.5' fill='%23a78bfa'/%3E%3C/svg%3E">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Icons (used sparingly for play, social & contact buttons) -->
+    <!-- Icons (sidebar & contact utility links) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <!-- Stylesheet -->
@@ -35,72 +35,176 @@
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Top Scroll Progress Bar -->
+    <!-- Subtle Top Scroll Progress Line -->
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <!-- =================================================================
-         HEADER / NAVIGATION
+         MOBILE TOP BAR (shown only on screens <= 900px)
          ================================================================= -->
-    <header class="site-header" id="siteHeader">
-        <div class="container nav-inner">
-            <a href="#home" class="brand" aria-label="Justin Marc Home">
-                <span class="brand-name">Justin Marc</span>
-            </a>
-
-            <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
-                <a class="nav-link active" href="#home">Home</a>
-                <a class="nav-link" href="#work">Work</a>
-                <a class="nav-link" href="#services">Services</a>
-                <a class="nav-link" href="#tools">Tools</a>
-                <a class="nav-link" href="#about">About</a>
-                <a class="nav-link" href="#contact">Contact</a>
-            </nav>
-
-            <div class="nav-actions">
-                <a href="#contact" class="btn btn--primary btn--sm nav-cta">Hire Me</a>
-                <button
-                    type="button"
-                    id="menuToggle"
-                    class="menu-toggle"
-                    aria-label="Open navigation menu"
-                    aria-expanded="false"
-                    aria-controls="navMenu"
-                >
-                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
-                </button>
-            </div>
-        </div>
+    <header class="mobile-bar">
+        <a href="#home" class="sidebar-brand">
+            <svg class="brand-pixel-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="1" y="2" width="14" height="12" fill="#8b5cf6"/>
+                <rect x="2" y="3" width="12" height="10" fill="#16161a"/>
+                <rect x="6" y="5" width="2" height="6" fill="#c4b5fd"/>
+                <rect x="8" y="6" width="2" height="4" fill="#c4b5fd"/>
+                <rect x="10" y="7" width="1" height="2" fill="#c4b5fd"/>
+            </svg>
+            <span>justinmarc</span>
+        </a>
+        <button
+            type="button"
+            id="menuToggle"
+            class="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="siteSidebar"
+        >
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
     </header>
 
-    <main id="main-content">
-        <!-- =============================================================
-             HERO SECTION (WITH UNIFIED GENGAR MINECRAFT TIMELINE)
-             ============================================================= -->
-        <section class="hero section" id="home">
-            <div class="container hero-inner">
-                <h1 class="hero-title reveal">
-                    I edit AI videos people <span class="text-accent">actually finish watching.</span>
-                </h1>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
 
-                <p class="hero-subtitle reveal" style="--reveal-delay: 120ms;">
-                    Hey, I'm <strong>Justin Marc</strong>. I make <strong>AI UGC ads</strong>,
-                    <strong>VSLs</strong>, <strong>talking heads</strong>, and
-                    <strong>Pixar-style 3D shorts</strong> using CapCut and modern AI tools.
+    <div class="app-shell">
+        <!-- =============================================================
+             FIXED LEFT SIDEBAR (tania.dev inspired)
+             ============================================================= -->
+        <aside class="site-sidebar" id="siteSidebar" aria-label="Site navigation">
+            <div class="sidebar-top">
+                <a href="#home" class="sidebar-brand">
+                    <svg class="brand-pixel-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                        <rect x="1" y="2" width="14" height="12" fill="#8b5cf6"/>
+                        <rect x="2" y="3" width="12" height="10" fill="#16161a"/>
+                        <rect x="6" y="5" width="2" height="6" fill="#c4b5fd"/>
+                        <rect x="8" y="6" width="2" height="4" fill="#c4b5fd"/>
+                        <rect x="10" y="7" width="1" height="2" fill="#c4b5fd"/>
+                    </svg>
+                    <span>justinmarc</span>
+                </a>
+
+                <p class="sidebar-blurb">
+                    I'm <a href="#about" class="inline-link">JM</a>, an AI video editor, dad, and vibe coder. Welcome to my studio.
                 </p>
 
-                <div class="hero-actions reveal" style="--reveal-delay: 190ms;">
-                    <a href="#work" class="btn btn--primary btn--lg">
-                        <i class="fa-solid fa-play" aria-hidden="true"></i>
-                        <span>Watch My Edits</span>
+                <nav class="sidebar-nav" aria-label="Primary Navigation">
+                    <a class="nav-link active" href="#home">
+                        <span class="nav-glyph" aria-hidden="true">~</span>
+                        <span>Home</span>
                     </a>
-                    <a href="#contact" class="btn btn--ghost btn--lg">
-                        <span>Get in Touch</span>
+                    <a class="nav-link" href="#work">
+                        <span class="nav-glyph" aria-hidden="true">▶</span>
+                        <span>Edits</span>
+                    </a>
+                    <a class="nav-link" href="#services">
+                        <span class="nav-glyph" aria-hidden="true">◆</span>
+                        <span>Services &amp; Tools</span>
+                    </a>
+                    <a class="nav-link" href="#about">
+                        <span class="nav-glyph" aria-hidden="true">★</span>
+                        <span>About me</span>
+                    </a>
+                    <a class="nav-link" href="#contact">
+                        <span class="nav-glyph" aria-hidden="true">@</span>
+                        <span>Contact</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-socials">
+                    <a href="mailto:justinmarc_almario@yahoo.com?subject=Video%20Editing%20Inquiry" aria-label="Email Justin" title="Email">
+                        <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.instagram.com/_aaajm/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram @_aaajm">
+                        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                    </a>
+                    <button type="button" class="sidebar-icon-btn" data-copy="dyastiiin." data-copy-msg="Copied Discord: dyastiiin." aria-label="Copy Discord username dyastiiin." title="Copy Discord: dyastiiin.">
+                        <i class="fa-brands fa-discord" aria-hidden="true"></i>
+                    </button>
+                    <a href="https://www.linkedin.com/in/jm-almario/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                        <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://github.com/JustNoob-Dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i>
                     </a>
                 </div>
 
-                <!-- Interactive Minecraft Avatar NLE Timeline (Unified Gengar Tee + Beard + Poké Ball) -->
-                <div class="hero-timeline hero-timeline--mc reveal" id="heroTimeline" style="--reveal-delay: 250ms;" title="Move cursor to walk · Click or tap to jump!">
-                    <!-- Subtle Pixel Moss Corner Accents -->
+                <div class="sidebar-meta-links">
+                    <a href="assets/resume.jpeg" download="Justin-Marc-Almario-Resume.jpeg">Resume</a>
+                    <span aria-hidden="true">|</span>
+                    <a href="#faq">FAQ</a>
+                    <span aria-hidden="true">|</span>
+                    <a href="https://github.com/JustNoob-Dev/JustNoob-Dev.github.io" target="_blank" rel="noopener noreferrer">Source</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- =============================================================
+             MAIN CONTENT CANVAS
+             ============================================================= -->
+        <main class="main-canvas" id="main-content">
+            <!-- =========================================================
+                 HOME: INTRO + BRIEF TIMELINE + VOXEL MASCOT + MINECRAFT NLE
+                 ========================================================= -->
+            <section class="page-section home-section" id="home">
+                <div class="home-grid">
+                    <div class="home-copy">
+                        <h1 class="home-title">Hey, I'm JM!</h1>
+                        <p class="home-tagline">
+                            AI-powered video editor, proud dad, vibe coder.
+                        </p>
+
+                        <h2 class="mini-heading">A brief timeline</h2>
+
+                        <dl class="brief-timeline">
+                            <div class="bt-row">
+                                <dt>2013&ndash;2018</dt>
+                                <dd>
+                                    <strong>BS Information Technology:</strong> Cavite State University &ndash; Imus. Got hooked on figuring out how software and tech work under the hood.
+                                </dd>
+                            </div>
+                            <div class="bt-row">
+                                <dt>2019&ndash;2026</dt>
+                                <dd>
+                                    <strong>BPO Chat Support (Conduent):</strong> 7+ years handling tech, account, and billing concerns and mentoring new hires&mdash;where I built fast replies and reliable follow-through.
+                                </dd>
+                            </div>
+                            <div class="bt-row">
+                                <dt>Now</dt>
+                                <dd>
+                                    <a href="#work" class="inline-link"><strong>AI Video Editor</strong></a>: Making realistic AI UGC ads, podcast-style VSLs, talking heads, and Pixar-style 3D shorts.
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <!-- Interactive Voxel Mascot Badge (tania.dev mascot spot!) -->
+                    <div class="mascot-col">
+                        <button
+                            type="button"
+                            class="mascot-widget"
+                            id="mascotWidget"
+                            data-pose="smile"
+                            aria-label="Switch Justin voxel character pose"
+                            title="Click to switch pose!"
+                        >
+                            <div class="mascot-circle">
+                                <img class="mascot-img" data-pose-img="smile" src="assets/buddy-smile.png" alt="Justin Marc voxel mascot smiling" width="169" height="400">
+                                <img class="mascot-img" data-pose-img="camera" src="assets/buddy-camera.png" alt="Justin Marc voxel mascot holding a camera" width="212" height="400">
+                                <img class="mascot-img" data-pose-img="laptop" src="assets/buddy-laptop.png" alt="Justin Marc voxel mascot holding a laptop" width="220" height="400">
+                                <img class="mascot-img" data-pose-img="wave" src="assets/buddy-wave.png" alt="Justin Marc voxel mascot waving hello" width="216" height="400">
+                                <img class="mascot-img" data-pose-img="hang" src="assets/buddy-hang.png" alt="Justin Marc voxel mascot hanging from a vine" width="262" height="400">
+                            </div>
+                            <span class="mascot-caption" id="mascotCaption">
+                                Yes, that's Gengar on my shirt.<br><span class="caption-accent">Click me to change pose!</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Compact Interactive Minecraft NLE Timeline (Unified Gengar Sprite) -->
+                <div class="hero-timeline hero-timeline--mc" id="heroTimeline" title="Move cursor to walk · Click or tap to jump!">
                     <svg class="mc-vine mc-vine--tl" viewBox="0 0 40 28" shape-rendering="crispEdges" aria-hidden="true">
                         <rect x="0" y="0" width="32" height="4" fill="#4ade80"/>
                         <rect x="0" y="4" width="24" height="4" fill="#22c55e"/>
@@ -128,63 +232,51 @@
                         <span>01:00</span>
                     </div>
 
-                    <!-- Walking Stage & Floating XP Layer -->
                     <div class="mc-walk-stage" id="mcWalkStage">
                         <div class="mc-fx-layer" id="mcFxLayer" aria-hidden="true"></div>
 
                         <div class="mc-walker" id="mcWalker" aria-hidden="true">
                             <div class="mc-walker-jump" id="mcWalkerJump">
                                 <svg class="mc-sprite" viewBox="0 0 24 38" shape-rendering="crispEdges">
-                                    <!-- Back Arm (black sleeve + skin) -->
                                     <g class="mc-part mc-arm-back">
                                         <rect x="9" y="13" width="5" height="4" fill="#18181b"/>
                                         <rect x="9" y="17" width="5" height="7" fill="#d9a582"/>
                                     </g>
-                                    <!-- Back Leg (dark jeans + white sneaker) -->
                                     <g class="mc-part mc-leg-back">
                                         <rect x="9" y="24" width="5" height="10" fill="#1e3a5f"/>
                                         <rect x="9" y="34" width="5" height="3" fill="#cbd5e1"/>
                                     </g>
-                                    <!-- Torso (Black Gengar Tee + Mini Pixel Gengar + Hip Poké Ball) -->
                                     <g class="mc-body">
                                         <rect x="8" y="13" width="8" height="11" fill="#18181b"/>
                                         <rect x="8" y="13" width="8" height="1" fill="#27272a"/>
-                                        <!-- Mini White Pixel Gengar Graphic -->
                                         <rect x="10" y="15" width="1" height="1" fill="#f4f5f7"/>
                                         <rect x="14" y="15" width="1" height="1" fill="#f4f5f7"/>
                                         <rect x="10" y="16" width="5" height="4" fill="#f4f5f7"/>
                                         <rect x="11" y="17" width="1" height="1" fill="#18181b"/>
                                         <rect x="13" y="17" width="1" height="1" fill="#18181b"/>
                                         <rect x="11" y="19" width="3" height="1" fill="#18181b"/>
-                                        <!-- Red & White Poké Ball on Hip -->
                                         <rect x="7" y="22" width="3" height="1" fill="#ef4444"/>
                                         <rect x="7" y="23" width="3" height="1" fill="#18181b"/>
                                         <rect x="8" y="23" width="1" height="1" fill="#ffffff"/>
                                         <rect x="7" y="24" width="3" height="1" fill="#f8fafc"/>
                                     </g>
-                                    <!-- Front Leg (dark jeans + white sneaker) -->
                                     <g class="mc-part mc-leg-front">
                                         <rect x="10" y="24" width="5" height="10" fill="#27476e"/>
                                         <rect x="10" y="34" width="5" height="3" fill="#f1f5f9"/>
                                     </g>
-                                    <!-- Head (Dark Hair + Square Glasses + Full Beard + Smile) -->
                                     <g class="mc-head">
                                         <rect x="7" y="2" width="10" height="10" fill="#edb996"/>
-                                        <!-- Messy Dark Hair -->
                                         <rect x="7" y="1" width="10" height="3" fill="#231c1a"/>
                                         <rect x="8" y="0" width="6" height="1" fill="#231c1a"/>
                                         <rect x="7" y="4" width="2" height="5" fill="#231c1a"/>
-                                        <!-- Dark Square Glasses & Eyes -->
                                         <rect x="9" y="5" width="8" height="3" fill="#1f1f24"/>
                                         <rect x="10" y="6" width="2" height="1" fill="#ffffff"/>
                                         <rect x="11" y="6" width="1" height="1" fill="#18181b"/>
                                         <rect x="14" y="6" width="2" height="1" fill="#ffffff"/>
                                         <rect x="15" y="6" width="1" height="1" fill="#18181b"/>
-                                        <!-- Full Beard & Bright Smile -->
                                         <rect x="8" y="9" width="9" height="3" fill="#231c1a"/>
                                         <rect x="11" y="10" width="4" height="1" fill="#ffffff"/>
                                     </g>
-                                    <!-- Front Arm (black sleeve + skin) -->
                                     <g class="mc-part mc-arm-front">
                                         <rect x="10" y="13" width="5" height="4" fill="#27272a"/>
                                         <rect x="10" y="17" width="5" height="7" fill="#edb996"/>
@@ -210,28 +302,22 @@
                         </div>
                     </div>
 
-                    <!-- Live Minecraft XP Bar -->
                     <div class="mc-xp-bar" aria-hidden="true">
                         <div class="mc-xp-fill" id="mcXpFill"></div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- =============================================================
-             VIDEO PORTFOLIO SHOWCASE
-             ============================================================= -->
-        <section class="section section--bordered" id="work">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-eyebrow">Selected Work</span>
-                    <h2 class="section-title">Recent Edits</h2>
-                    <p class="section-lead">
-                        A few recent ads and shorts. Click any card to watch.
-                    </p>
+            <!-- =========================================================
+                 SELECTED EDITS (5 LIVE YOUTUBE SHORTS)
+                 ========================================================= -->
+            <section class="page-section" id="work">
+                <div class="section-head">
+                    <h2 class="section-title">Selected Edits</h2>
+                    <p class="section-lead">Recent ads and shorts. Click any card to watch.</p>
                 </div>
 
-                <div class="filter-bar reveal" role="tablist" aria-label="Filter video edits by category" style="--reveal-delay: 80ms;">
+                <div class="filter-bar" role="tablist" aria-label="Filter video edits by category">
                     <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
                         All <span class="filter-count" data-count="all">0</span>
                     </button>
@@ -249,279 +335,207 @@
                     </button>
                 </div>
 
-                <!-- Dynamic Video Grid (populated from js/portfolio-data.js) -->
                 <div class="video-grid" id="videoGrid" aria-live="polite"></div>
-            </div>
-        </section>
+            </section>
 
-        <!-- =============================================================
-             SERVICES SECTION (CLEAN EDITORIAL — NO ICON BOXES OR CHECKMARKS)
-             ============================================================= -->
-        <section class="section section--bordered" id="services">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-eyebrow">What I Make</span>
-                    <h2 class="section-title">Video Formats I Edit</h2>
-                    <p class="section-lead">
-                        Send me your script, product link, or rough idea. I handle the AI generation, pacing, captions, and audio.
-                    </p>
+            <!-- =========================================================
+                 SERVICES & TOOLS (UNIFIED — ZERO REPETITION)
+                 ========================================================= -->
+            <section class="page-section" id="services">
+                <div class="section-head">
+                    <h2 class="section-title">Services &amp; Tools</h2>
+                    <p class="section-lead">Send your script, product link, or rough idea. I handle the AI generation, cuts, captions, and sound.</p>
                 </div>
 
                 <div class="services-grid">
-                    <article class="service-item reveal">
+                    <article class="service-item">
                         <div class="service-top">
                             <span class="service-num">01</span>
                             <span class="service-format">9:16 Vertical</span>
                         </div>
                         <h3>AI UGC Ads</h3>
-                        <p>
-                            Realistic AI presenters, natural voiceovers, and snappy TikTok/Reels hooks so you can test new ad angles fast without booking shoots.
-                        </p>
+                        <p>Realistic AI presenters, natural voiceovers, and snappy TikTok/Reels hooks so you can test new ad angles fast.</p>
+                        <div class="service-tools">HeyGen &middot; ElevenLabs &middot; CapCut</div>
                     </article>
 
-                    <article class="service-item reveal" style="--reveal-delay: 70ms;">
+                    <article class="service-item">
                         <div class="service-top">
                             <span class="service-num">02</span>
                             <span class="service-format">9:16 &amp; 16:9</span>
                         </div>
                         <h3>Video Sales Letters (VSLs)</h3>
-                        <p>
-                            Story-driven and podcast-style sales videos with steady pacing, matching AI b-roll, readable subtitles, and clean sound design.
-                        </p>
+                        <p>Story-driven and podcast-style sales videos with steady pacing, matching AI b-roll, readable subtitles, and clean sound.</p>
+                        <div class="service-tools">HeyGen &middot; Kling AI &middot; ElevenLabs &middot; CapCut</div>
                     </article>
 
-                    <article class="service-item reveal" style="--reveal-delay: 140ms;">
+                    <article class="service-item">
                         <div class="service-top">
                             <span class="service-num">03</span>
                             <span class="service-format">Shorts &amp; YouTube</span>
                         </div>
                         <h3>Talking Head Edits</h3>
-                        <p>
-                            Tight cuts with zero dead air, clean captions, and visual cutaways that keep viewers watching instead of swiping away.
-                        </p>
+                        <p>Tight jump cuts with zero dead air, clean captions, and visual cutaways that keep viewers watching.</p>
+                        <div class="service-tools">CapCut &middot; ElevenLabs &middot; HeyGen</div>
                     </article>
 
-                    <article class="service-item reveal" style="--reveal-delay: 210ms;">
+                    <article class="service-item">
                         <div class="service-top">
                             <span class="service-num">04</span>
                             <span class="service-format">3D Shorts</span>
                         </div>
                         <h3>Pixar-Style Animation</h3>
-                        <p>
-                            Character-based 3D animated shorts and story hooks with consistent character style, voice acting, and atmospheric sound.
-                        </p>
+                        <p>Character-based 3D animated shorts and story hooks with consistent character styling, voice acting, and sound.</p>
+                        <div class="service-tools">Kling AI &middot; Kie.ai &middot; ElevenLabs &middot; CapCut</div>
                     </article>
                 </div>
-            </div>
-        </section>
 
-        <!-- =============================================================
-             TOOLS SECTION (TIGHT & DIRECT)
-             ============================================================= -->
-        <section class="section section--bordered" id="tools">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-eyebrow">My Toolkit</span>
-                    <h2 class="section-title">Tools I Use Daily</h2>
+                <div class="stack-strip" id="tools">
+                    <span class="stack-label">Core stack:</span>
+                    <span class="stack-chip">CapCut</span>
+                    <span class="stack-chip">HeyGen</span>
+                    <span class="stack-chip">Kling AI</span>
+                    <span class="stack-chip">ElevenLabs</span>
+                    <span class="stack-chip">Kie.ai</span>
                 </div>
+            </section>
 
-                <div class="tools-grid">
-                    <div class="tool-card reveal">
-                        <span class="tool-role">Editing</span>
-                        <h3>CapCut</h3>
-                        <p>Cuts, pacing, captions, effects, and final audio mix.</p>
+            <!-- =========================================================
+                 ABOUT ME (DARK-EMBEDDED PORTRAIT + LIGHTNING + RPG STATS)
+                 ========================================================= -->
+            <section class="page-section about-section" id="about">
+                <canvas class="portrait-lightning" id="portraitLightning" aria-hidden="true"></canvas>
+
+                <div class="about-inner">
+                    <div class="about-header">
+                        <span class="about-eyebrow">About me</span>
+                        <h2 class="about-page-name">Justin Marc</h2>
                     </div>
 
-                    <div class="tool-card reveal" style="--reveal-delay: 50ms;">
-                        <span class="tool-role">Avatars</span>
-                        <h3>HeyGen</h3>
-                        <p>Lifelike AI presenters and lip-synced talking heads.</p>
-                    </div>
-
-                    <div class="tool-card reveal" style="--reveal-delay: 100ms;">
-                        <span class="tool-role">Video Gen</span>
-                        <h3>Kling AI</h3>
-                        <p>AI b-roll, camera movement, and Pixar-style 3D shots.</p>
-                    </div>
-
-                    <div class="tool-card reveal" style="--reveal-delay: 150ms;">
-                        <span class="tool-role">Voice</span>
-                        <h3>ElevenLabs</h3>
-                        <p>Natural voiceovers, pacing, and sound effects.</p>
-                    </div>
-
-                    <div class="tool-card reveal" style="--reveal-delay: 200ms;">
-                        <span class="tool-role">Pipeline</span>
-                        <h3>Kie.ai</h3>
-                        <p>Multi-model visual generation and character consistency.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =============================================================
-             ABOUT SECTION — DARK-EMBEDDED PORTRAIT + LIGHTNING + RPG STATS
-             ============================================================= -->
-        <section class="section section--about" id="about">
-            <canvas class="portrait-lightning" id="portraitLightning" aria-hidden="true"></canvas>
-            <div class="container about-container">
-                <div class="about-header reveal">
-                    <span class="about-eyebrow">About me</span>
-                    <h2 class="about-page-name">Justin Marc</h2>
-                </div>
-
-                <div class="about-split">
-                    <div class="about-photo-col reveal">
-                        <div class="about-portrait-stage" id="portraitStage">
-                            <div class="portrait-aura" aria-hidden="true"></div>
-                            <div class="portrait-ring" aria-hidden="true"></div>
-                            <img
-                                class="about-cutout-img"
-                                src="assets/justin-marc-cutout.png"
-                                alt="Justin Marc"
-                                width="1024"
-                                height="1024"
-                                loading="lazy"
-                            >
-                        </div>
-                    </div>
-
-                    <div class="about-bio-col reveal" style="--reveal-delay: 100ms;">
-                        <div class="about-mode-bar">
-                            <button
-                                type="button"
-                                class="rpg-toggle-btn"
-                                id="rpgStatsToggle"
-                                aria-expanded="false"
-                                aria-controls="rpgStatsCard"
-                            >
-                                <svg class="rpg-swords-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/>
-                                    <line x1="13" y1="19" x2="19" y2="13"/>
-                                    <line x1="16" y1="16" x2="20" y2="20"/>
-                                    <line x1="19" y1="21" x2="21" y2="19"/>
-                                    <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/>
-                                    <line x1="5" y1="14" x2="9" y2="18"/>
-                                    <line x1="7" y1="17" x2="4" y2="20"/>
-                                    <line x1="3" y1="19" x2="5" y2="21"/>
-                                </svg>
-                                <span id="rpgStatsToggleLabel">View stats</span>
-                            </button>
+                    <div class="about-split">
+                        <div class="about-photo-col">
+                            <div class="about-portrait-stage" id="portraitStage" title="Hover or tap for a surprise">
+                                <div class="portrait-aura" aria-hidden="true"></div>
+                                <div class="portrait-ring" aria-hidden="true"></div>
+                                <img
+                                    class="about-cutout-img"
+                                    src="assets/justin-marc-cutout.png"
+                                    alt="Justin Marc"
+                                    width="1024"
+                                    height="1024"
+                                    loading="lazy"
+                                >
+                            </div>
                         </div>
 
-                        <!-- Bio Text Panel (plain, direct, human) -->
-                        <div class="about-bio-panel" id="aboutBioPanel">
-                            <p class="about-lead">
-                                I'm a dad, tech enthusiast, and vibe coder from Cavite, Philippines. Right now I focus on freelance AI video editing for ads and short-form stories.
-                            </p>
-                            <p>
-                                I graduated with an IT degree and spent over <strong>7 years in the BPO industry doing chat support</strong> (handling 40+ tech chats a day). That taught me how to reply fast, solve problems calmly, and actually follow through on deadlines.
-                            </p>
-                            <p>
-                                Outside of editing, I'm usually playing with my daughter. Whenever I get quiet time to myself, I'm reading manga or manhwa.
-                            </p>
-                        </div>
-
-                        <!-- Interactive RPG Character Stats Card -->
-                        <div class="rpg-stats-card" id="rpgStatsCard" hidden>
-                            <div class="rpg-card-top">
-                                <div class="rpg-meta-group">
-                                    <span class="rpg-label">CLASS</span>
-                                    <strong class="rpg-value">Vibe Coder</strong>
-                                </div>
-                                <div class="rpg-meta-group rpg-meta-group--right">
-                                    <span class="rpg-label">LEVEL</span>
-                                    <strong class="rpg-value">Dad (Max)</strong>
-                                </div>
+                        <div class="about-bio-col">
+                            <div class="about-mode-bar">
+                                <button
+                                    type="button"
+                                    class="rpg-toggle-btn"
+                                    id="rpgStatsToggle"
+                                    aria-expanded="false"
+                                    aria-controls="rpgStatsCard"
+                                >
+                                    <svg class="rpg-swords-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/>
+                                        <line x1="13" y1="19" x2="19" y2="13"/>
+                                        <line x1="16" y1="16" x2="20" y2="20"/>
+                                        <line x1="19" y1="21" x2="21" y2="19"/>
+                                        <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/>
+                                        <line x1="5" y1="14" x2="9" y2="18"/>
+                                        <line x1="7" y1="17" x2="4" y2="20"/>
+                                        <line x1="3" y1="19" x2="5" y2="21"/>
+                                    </svg>
+                                    <span id="rpgStatsToggleLabel">View stats</span>
+                                </button>
                             </div>
 
-                            <div class="rpg-divider" aria-hidden="true"></div>
-
-                            <div class="rpg-skills">
-                                <span class="rpg-label rpg-skills-heading">SKILLS</span>
-
-                                <div class="rpg-skill-row">
-                                    <div class="rpg-skill-head">
-                                        <span>Prompting</span>
-                                        <span class="rpg-skill-num" data-target="95">95</span>
-                                    </div>
-                                    <div class="rpg-bar-track">
-                                        <div class="rpg-bar-fill" style="--skill-pct: 95%;"></div>
-                                    </div>
-                                </div>
-
-                                <div class="rpg-skill-row">
-                                    <div class="rpg-skill-head">
-                                        <span>CapCut</span>
-                                        <span class="rpg-skill-num" data-target="90">90</span>
-                                    </div>
-                                    <div class="rpg-bar-track">
-                                        <div class="rpg-bar-fill" style="--skill-pct: 90%;"></div>
-                                    </div>
-                                </div>
-
-                                <div class="rpg-skill-row">
-                                    <div class="rpg-skill-head">
-                                        <span>Storytelling</span>
-                                        <span class="rpg-skill-num" data-target="99">99</span>
-                                    </div>
-                                    <div class="rpg-bar-track">
-                                        <div class="rpg-bar-fill" style="--skill-pct: 99%;"></div>
-                                    </div>
-                                </div>
+                            <div class="about-bio-panel" id="aboutBioPanel">
+                                <p class="about-lead">
+                                    I'm a dad, tech enthusiast, and vibe coder from Cavite, Philippines. Right now I focus on freelance AI video editing for ads and short-form stories.
+                                </p>
+                                <p>
+                                    I graduated with an IT degree and spent over <strong>7 years in the BPO industry doing chat support</strong>&mdash;handling tech, account, and billing concerns while mentoring new hires. That taught me how to reply fast, solve problems calmly, and actually follow through on deadlines.
+                                </p>
+                                <p>
+                                    Outside of editing, I'm usually playing with my daughter. Whenever I get quiet time to myself, I'm reading manga or manhwa.
+                                </p>
                             </div>
 
-                            <div class="rpg-weakness">
-                                <svg class="rpg-heart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-                                    <path d="m12 13-1-1 2-2-3-3"/>
-                                </svg>
-                                <div class="rpg-weakness-text">
-                                    <span class="rpg-weakness-label">WEAKNESS</span>
-                                    <strong>My wife and daughter</strong>
+                            <!-- Interactive RPG Character Stats Card -->
+                            <div class="rpg-stats-card" id="rpgStatsCard" hidden>
+                                <div class="rpg-card-top">
+                                    <div class="rpg-meta-group">
+                                        <span class="rpg-label">CLASS</span>
+                                        <strong class="rpg-value">Vibe Coder</strong>
+                                    </div>
+                                    <div class="rpg-meta-group rpg-meta-group--right">
+                                        <span class="rpg-label">LEVEL</span>
+                                        <strong class="rpg-value">Dad (Max)</strong>
+                                    </div>
+                                </div>
+
+                                <div class="rpg-divider" aria-hidden="true"></div>
+
+                                <div class="rpg-skills">
+                                    <span class="rpg-label rpg-skills-heading">SKILLS</span>
+
+                                    <div class="rpg-skill-row">
+                                        <div class="rpg-skill-head">
+                                            <span>Prompting</span>
+                                            <span class="rpg-skill-num" data-target="95">95</span>
+                                        </div>
+                                        <div class="rpg-bar-track">
+                                            <div class="rpg-bar-fill" style="--skill-pct: 95%;"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="rpg-skill-row">
+                                        <div class="rpg-skill-head">
+                                            <span>CapCut</span>
+                                            <span class="rpg-skill-num" data-target="90">90</span>
+                                        </div>
+                                        <div class="rpg-bar-track">
+                                            <div class="rpg-bar-fill" style="--skill-pct: 90%;"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="rpg-skill-row">
+                                        <div class="rpg-skill-head">
+                                            <span>Storytelling</span>
+                                            <span class="rpg-skill-num" data-target="99">99</span>
+                                        </div>
+                                        <div class="rpg-bar-track">
+                                            <div class="rpg-bar-fill" style="--skill-pct: 99%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="rpg-weakness">
+                                    <svg class="rpg-heart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                                        <path d="m12 13-1-1 2-2-3-3"/>
+                                    </svg>
+                                    <div class="rpg-weakness-text">
+                                        <span class="rpg-weakness-label">WEAKNESS</span>
+                                        <strong>My wife and daughter</strong>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+            </section>
 
-                <!-- Clean Background Row -->
-                <div class="background-block reveal" style="--reveal-delay: 120ms;">
-                    <span class="section-eyebrow">Background</span>
-                    <div class="background-grid">
-                        <div class="background-item">
-                            <span class="bg-date">Present</span>
-                            <h4>Freelance AI Video Editor</h4>
-                            <p>AI UGC ads, VSLs, talking heads, and Pixar-style shorts.</p>
-                        </div>
-
-                        <div class="background-item">
-                            <span class="bg-date">Jan 2019 &ndash; Jul 2026</span>
-                            <h4>Chat Support &mdash; Conduent Inc.</h4>
-                            <p>7+ years handling L2 tech chat support and mentoring new hires.</p>
-                        </div>
-
-                        <div class="background-item">
-                            <span class="bg-date">2013 &ndash; 2018</span>
-                            <h4>BS Information Technology</h4>
-                            <p>Cavite State University &ndash; Imus. Linux, macOS, and AI workflows.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =============================================================
-             QUICK FAQ (NATIVE ACCESSIBLE ACCORDION)
-             ============================================================= -->
-        <section class="section section--bordered" id="faq">
-            <div class="container faq-container">
-                <div class="section-header reveal">
-                    <span class="section-eyebrow">Working Together</span>
+            <!-- =========================================================
+                 QUICK QUESTIONS (FAQ)
+                 ========================================================= -->
+            <section class="page-section" id="faq">
+                <div class="section-head">
                     <h2 class="section-title">Quick Questions</h2>
                 </div>
 
-                <div class="faq-list reveal" style="--reveal-delay: 80ms;">
+                <div class="faq-list">
                     <details class="faq-item">
                         <summary class="faq-question">
                             <span>How fast is turnaround?</span>
@@ -562,72 +576,60 @@
                         </p>
                     </details>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- =============================================================
-             CONTACT SECTION
-             ============================================================= -->
-        <section class="section section--bordered" id="contact">
-            <div class="container">
-                <div class="contact-card reveal">
-                    <span class="section-eyebrow">Contact</span>
-                    <h2 class="contact-title">Have a video or ad idea?</h2>
-                    <p class="contact-lead">
-                        Send me your brief or rough concept. I'm based in Cavite, PH (GMT+8) and usually reply fast.
+            <!-- =========================================================
+                 CONTACT
+                 ========================================================= -->
+            <section class="page-section contact-section" id="contact">
+                <div class="section-head">
+                    <h2 class="section-title">Get in Touch</h2>
+                    <p class="section-lead">
+                        Have a video or ad idea? Send me your brief or rough concept. I'm in Cavite, PH (GMT+8) and usually reply fast.
                     </p>
-
-                    <div class="contact-actions">
-                        <a class="btn btn--primary btn--lg" href="mailto:justinmarc_almario@yahoo.com?subject=Video%20Editing%20Inquiry">
-                            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-                            <span>Email Me</span>
-                        </a>
-
-                        <button type="button" class="btn btn--ghost btn--lg" id="copyEmailBtn" data-email="justinmarc_almario@yahoo.com">
-                            <i class="fa-regular fa-copy" aria-hidden="true"></i>
-                            <span>Copy Email</span>
-                        </button>
-                    </div>
-
-                    <div class="contact-socials">
-                        <a class="social-pill" href="https://www.instagram.com/_aaajm/" target="_blank" rel="noopener noreferrer">
-                            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-                            <span>Instagram</span>
-                        </a>
-                        <button type="button" class="social-pill" id="copyDiscordBtn" data-copy="dyastiiin." data-copy-label="Discord username">
-                            <i class="fa-brands fa-discord" aria-hidden="true"></i>
-                            <span>Discord: dyastiiin.</span>
-                        </button>
-                        <a class="social-pill" href="https://www.linkedin.com/in/jm-almario/" target="_blank" rel="noopener noreferrer">
-                            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-                            <span>LinkedIn</span>
-                        </a>
-                        <a class="social-pill" href="https://github.com/JustNoob-Dev" target="_blank" rel="noopener noreferrer">
-                            <i class="fa-brands fa-github" aria-hidden="true"></i>
-                            <span>GitHub</span>
-                        </a>
-                        <a class="social-pill" href="assets/resume.jpeg" download="Justin-Marc-Almario-Resume.jpeg">
-                            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
-                            <span>Download Resume</span>
-                        </a>
-                    </div>
                 </div>
-            </div>
-        </section>
-    </main>
 
-    <!-- =================================================================
-         FOOTER
-         ================================================================= -->
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <p class="footer-copy">&copy; <span id="currentYear">2026</span> Justin Marc</p>
-            <a href="#home" class="back-to-top" aria-label="Back to top">
-                <span>Back to top</span>
-                <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
-            </a>
-        </div>
-    </footer>
+                <div class="contact-actions">
+                    <a class="btn btn--primary" href="mailto:justinmarc_almario@yahoo.com?subject=Video%20Editing%20Inquiry">
+                        <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                        <span>Email Me</span>
+                    </a>
+                    <button type="button" class="btn btn--outline" data-copy="justinmarc_almario@yahoo.com" data-copy-msg="Copied justinmarc_almario@yahoo.com">
+                        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                        <span>Copy Email</span>
+                    </button>
+                </div>
+
+                <div class="contact-socials">
+                    <a class="social-pill" href="https://www.instagram.com/_aaajm/" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                        <span>Instagram</span>
+                    </a>
+                    <button type="button" class="social-pill" data-copy="dyastiiin." data-copy-msg="Copied Discord: dyastiiin.">
+                        <i class="fa-brands fa-discord" aria-hidden="true"></i>
+                        <span>Discord: dyastiiin.</span>
+                    </button>
+                    <a class="social-pill" href="https://www.linkedin.com/in/jm-almario/" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a class="social-pill" href="https://github.com/JustNoob-Dev" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a class="social-pill" href="assets/resume.jpeg" download="Justin-Marc-Almario-Resume.jpeg">
+                        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+                        <span>Download Resume</span>
+                    </a>
+                </div>
+            </section>
+
+            <footer class="site-footer">
+                <p>&copy; <span id="currentYear">2026</span> Justin Marc &middot; Built by hand in Cavite, PH.</p>
+                <a href="#home" class="footer-top">Back to top &uarr;</a>
+            </footer>
+        </main>
+    </div>
 
     <!-- =================================================================
          VIDEO LIGHTBOX MODAL
@@ -651,19 +653,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Scroll-Guided Buddy (glides cleanly to a tailored spot & pose per section) -->
-    <aside class="scroll-buddy" id="scrollBuddy" data-pose="hang" data-bubble-pos="bottom" aria-label="Justin Marc scroll buddy">
-        <div class="buddy-bubble" id="buddyBubble">Hey, welcome!</div>
-        <div class="buddy-stage">
-            <img class="buddy-pose" data-pose-img="hang" src="assets/buddy-hang.png" alt="Justin Marc hanging from a vine" width="262" height="400">
-            <img class="buddy-pose" data-pose-img="smile" src="assets/buddy-smile.png" alt="Justin Marc smiling" width="169" height="400">
-            <img class="buddy-pose" data-pose-img="camera" src="assets/buddy-camera.png" alt="Justin Marc holding a video camera" width="212" height="400">
-            <img class="buddy-pose" data-pose-img="laptop" src="assets/buddy-laptop.png" alt="Justin Marc holding a laptop" width="220" height="400">
-            <img class="buddy-pose" data-pose-img="wave" src="assets/buddy-wave.png" alt="Justin Marc waving hello" width="216" height="400">
-        </div>
-        <button type="button" class="buddy-hide-btn" id="buddyHideBtn" aria-label="Hide scroll buddy" title="Hide buddy">&times;</button>
-    </aside>
 
     <!-- Toast Notification -->
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
