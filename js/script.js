@@ -164,7 +164,13 @@ console.log(
                     if (entry.isIntersecting) {
                         const id = `#${entry.target.id}`;
                         navLinks.forEach((link) => {
-                            link.classList.toggle('active', link.getAttribute('href') === id);
+                            const isActive = link.getAttribute('href') === id;
+                            link.classList.toggle('active', isActive);
+                            if (isActive) {
+                                link.setAttribute('aria-current', 'location');
+                            } else {
+                                link.removeAttribute('aria-current');
+                            }
                         });
                     }
                 });
@@ -187,17 +193,11 @@ console.log(
         const backdrop = document.getElementById('sidebarBackdrop');
         if (!toggleBtn || !sidebar) return;
 
-        const icon = toggleBtn.querySelector('i');
-
         function setOpen(open) {
             sidebar.classList.toggle('is-open', open);
             if (backdrop) backdrop.hidden = !open;
             toggleBtn.setAttribute('aria-expanded', String(open));
             toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-            if (icon) {
-                icon.classList.toggle('fa-bars', !open);
-                icon.classList.toggle('fa-xmark', open);
-            }
         }
 
         toggleBtn.addEventListener('click', () => {
@@ -264,8 +264,11 @@ console.log(
     }
 
     /* ======================================================================
-       VIDEO PORTFOLIO GRID & LIGHTBOX
+       VIDEO PORTFOLIO GRID & UPGRADED LIGHTBOX (PREV/NEXT, SWIPE, DEEP LINKS)
        ====================================================================== */
+    let currentVideoList = [];
+    let currentVideoIndex = -1;
+
     function initPortfolio() {
         const grid = document.getElementById('videoGrid');
         const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
@@ -310,6 +313,8 @@ console.log(
                 ? videos
                 : videos.filter((v) => v.category === filterCategory);
 
+            currentVideoList = list;
+
             if (!list.length) {
                 grid.innerHTML = '<p class="section-lead">No edits in this category yet.</p>';
                 return;
@@ -341,7 +346,7 @@ console.log(
                                     <span class="badge-format">${escapeHtml(formatLabel)}</span>
                                 </div>
                                 <span class="play-trigger" aria-hidden="true">
-                                    <i class="fa-solid fa-play"></i>
+                                    <svg class="icon icon--play"><use href="#icon-play"/></svg>
                                 </span>
                             </div>
                             <div class="video-card-body">
@@ -350,7 +355,7 @@ console.log(
                                 <div class="video-card-footer">
                                     <div class="video-tools">${toolsMarkup}</div>
                                     <span class="video-watch-cue">
-                                        Watch <i class="fa-solid fa-play" aria-hidden="true"></i>
+                                        Watch <svg class="icon icon--xs" aria-hidden="true"><use href="#icon-play"/></svg>
                                     </span>
                                 </div>
                             </div>
@@ -387,8 +392,8 @@ console.log(
 
         function handleActivate(card) {
             const id = card.getAttribute('data-video-id');
-            const video = videos.find((v) => v.id === id);
-            if (video) openVideoModal(video, card);
+            const idx = currentVideoList.findIndex((v) => v.id === id);
+            if (idx !== -1) openVideoAtIndex(idx, card);
         }
 
         grid.addEventListener('click', (e) => {
@@ -407,6 +412,15 @@ console.log(
         });
 
         renderGrid('all');
+
+        // Support direct deep links like #video=vsl-01
+        const hashMatch = window.location.hash.match(/^#video=([A-Za-z0-9_-]+)$/);
+        if (hashMatch && hashMatch[1]) {
+            const idx = currentVideoList.findIndex((v) => v.id === hashMatch[1]);
+            if (idx !== -1) {
+                window.requestAnimationFrame(() => openVideoAtIndex(idx, null));
+            }
+        }
     }
 
     let activeModal = null;
@@ -414,12 +428,15 @@ console.log(
 
     function openModal(modal, triggerEl) {
         if (!modal) return;
-        lastFocusedElement = triggerEl || document.activeElement;
-        activeModal = modal;
-        modal.hidden = false;
-        document.body.classList.add('modal-open');
-        const closeBtn = modal.querySelector('.modal-close');
-        if (closeBtn) closeBtn.focus();
+        const alreadyOpen = activeModal === modal;
+        if (!alreadyOpen) {
+            lastFocusedElement = triggerEl || document.activeElement;
+            activeModal = modal;
+            modal.hidden = false;
+            document.body.classList.add('modal-open');
+            const closeBtn = modal.querySelector('.modal-close');
+            if (closeBtn) closeBtn.focus();
+        }
     }
 
     function closeActiveModal() {
@@ -427,17 +444,26 @@ console.log(
         if (activeModal.id === 'videoModal') {
             const playerWrap = document.getElementById('videoModalPlayer');
             if (playerWrap) playerWrap.innerHTML = '';
+            if (window.location.hash.startsWith('#video=')) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
         }
         activeModal.hidden = true;
         document.body.classList.remove('modal-open');
         activeModal = null;
+        currentVideoIndex = -1;
         if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
             lastFocusedElement.focus();
         }
         lastFocusedElement = null;
     }
 
-    function openVideoModal(video, triggerEl) {
+    function openVideoAtIndex(index, triggerEl) {
+        if (!currentVideoList.length) return;
+        const wrapped = (index + currentVideoList.length) % currentVideoList.length;
+        currentVideoIndex = wrapped;
+        const video = currentVideoList[wrapped];
+
         const modal = document.getElementById('videoModal');
         const dialog = document.getElementById('videoModalDialog');
         const titleEl = document.getElementById('videoModalTitle');
@@ -445,6 +471,8 @@ console.log(
         const descEl = document.getElementById('videoModalDesc');
         const toolsEl = document.getElementById('videoModalTools');
         const playerWrap = document.getElementById('videoModalPlayer');
+        const counterEl = document.getElementById('videoModalCounter');
+        const navWrap = document.getElementById('videoModalNav');
         if (!modal || !dialog || !playerWrap) return;
 
         const parsed = parseVideoSource(video.videoUrl);
@@ -460,6 +488,13 @@ console.log(
         toolsEl.innerHTML = (video.tools || [])
             .map((tool) => `<span class="tool-pill">${escapeHtml(tool)}</span>`)
             .join('');
+
+        if (counterEl) {
+            counterEl.textContent = `${wrapped + 1} / ${currentVideoList.length}`;
+        }
+        if (navWrap) {
+            navWrap.hidden = currentVideoList.length <= 1;
+        }
 
         if (parsed.type === 'mp4') {
             playerWrap.innerHTML = `
@@ -479,16 +514,105 @@ console.log(
             `;
         }
 
+        // Update deep-link hash cleanly without adding history spam
+        history.replaceState(null, '', `#video=${encodeURIComponent(video.id)}`);
         openModal(modal, triggerEl);
     }
 
     function initModals() {
+        const dialog = document.getElementById('videoModalDialog');
+        const prevBtn = document.getElementById('videoPrevBtn');
+        const nextBtn = document.getElementById('videoNextBtn');
+        const shareBtn = document.getElementById('videoShareBtn');
+
         document.querySelectorAll('[data-close-modal]').forEach((el) => {
             el.addEventListener('click', closeActiveModal);
         });
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                if (currentVideoIndex >= 0) openVideoAtIndex(currentVideoIndex - 1, null);
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                if (currentVideoIndex >= 0) openVideoAtIndex(currentVideoIndex + 1, null);
+            });
+        }
+
+        if (shareBtn) {
+            shareBtn.addEventListener('click', () => {
+                const video = currentVideoList[currentVideoIndex];
+                if (!video) return;
+                const base = `${window.location.origin}${window.location.pathname}`;
+                const shareUrl = `${base}#video=${encodeURIComponent(video.id)}`;
+                copyText(shareUrl, 'Copied direct link to this edit');
+            });
+        }
+
+        // Keyboard navigation (Escape, Left/Right arrows, and Tab focus trap)
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && activeModal) closeActiveModal();
+            if (!activeModal) return;
+
+            if (e.key === 'Escape') {
+                closeActiveModal();
+                return;
+            }
+
+            if (activeModal.id === 'videoModal' && currentVideoList.length > 1) {
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    openVideoAtIndex(currentVideoIndex - 1, null);
+                    return;
+                }
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    openVideoAtIndex(currentVideoIndex + 1, null);
+                    return;
+                }
+            }
+
+            // Keep Tab focus trapped inside active modal dialog
+            if (e.key === 'Tab') {
+                const focusables = Array.from(
+                    activeModal.querySelectorAll('button:not([disabled]):not([hidden]), a[href], iframe, [tabindex]:not([tabindex="-1"])')
+                ).filter((el) => el.offsetParent !== null);
+
+                if (!focusables.length) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
         });
+
+        // Touch swipe left/right on modal header/footer to switch videos on mobile
+        if (dialog) {
+            let touchStartX = 0;
+            let touchStartY = 0;
+
+            dialog.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            }, { passive: true });
+
+            dialog.addEventListener('touchend', (e) => {
+                if (!activeModal || currentVideoList.length <= 1 || !e.changedTouches.length) return;
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                const dy = e.changedTouches[0].clientY - touchStartY;
+                if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                    openVideoAtIndex(currentVideoIndex + (dx < 0 ? 1 : -1), null);
+                }
+            }, { passive: true });
+        }
     }
 
     /* ======================================================================
